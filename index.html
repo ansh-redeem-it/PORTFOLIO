@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ansh Raj Krishna | Full-Stack Developer &amp; MCA Candidate</title>
-  <!-- Tailwind CSS -->
+  <title>Ansh Raj Krishna | AI-Powered Living CV &amp; Portfolio</title>
+  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Inter & Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       theme: {
@@ -17,6 +17,7 @@
           fontFamily: {
             sans: ['Inter', 'sans-serif'],
             display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
           },
           colors: {
             brand: {
@@ -90,6 +91,127 @@
       border-color: #16a34a;
     }
 
+    /* Slide-over drawer animation */
+    #ai-drawer {
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #ai-drawer.open {
+      transform: translateX(0);
+    }
+    #ai-drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* Modal transitions */
+    .modal-backdrop {
+      transition: opacity 0.2s ease;
+    }
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* =========================================================================
+       RECRUITER Q&A CHATBOT WIDGET STYLES
+       Isolated namespace (rq-*) so existing CV layout & print styles stay intact.
+       ========================================================================= */
+    #recruiter-chat-panel {
+      width: 390px;
+      max-width: calc(100vw - 2rem);
+      height: 560px;
+      max-height: calc(100vh - 6.5rem);
+      transform: translateY(16px) scale(0.97);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
+    }
+    #recruiter-chat-panel.open {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    #recruiter-chat-launcher.hidden-while-open {
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.92);
+    }
+
+    .rq-bubble {
+      min-width: 0;
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+      word-break: break-word;
+    }
+
+    .rq-bubble ul {
+      list-style-type: disc;
+      padding-left: 1.15rem;
+      margin-top: 0.35rem;
+      margin-bottom: 0.2rem;
+    }
+    .rq-bubble li {
+      margin-bottom: 0.2rem;
+    }
+
+    .rq-settings-panel {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.24s ease, opacity 0.2s ease;
+      opacity: 0;
+    }
+    .rq-settings-panel.open {
+      max-height: 220px;
+      opacity: 1;
+    }
+
+    @keyframes rq-bounce {
+      0%, 60%, 100% { transform: translateY(0); opacity: 0.45; }
+      30% { transform: translateY(-4px); opacity: 1; }
+    }
+    .rq-dot {
+      animation: rq-bounce 1.2s infinite ease-in-out;
+    }
+    .rq-dot:nth-child(2) { animation-delay: 0.16s; }
+    .rq-dot:nth-child(3) { animation-delay: 0.32s; }
+
+    @keyframes rq-pulse-ring {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
+      50% { box-shadow: 0 0 0 5px rgba(16, 185, 129, 0); }
+    }
+    .rq-status-pulse {
+      animation: rq-pulse-ring 2.2s infinite ease-in-out;
+    }
+
+    #recruiter-chat-messages::-webkit-scrollbar {
+      width: 5px;
+    }
+    #recruiter-chat-messages::-webkit-scrollbar-thumb {
+      background-color: #d6d2c7;
+      border-radius: 9999px;
+    }
+
+    @media (max-width: 639px) {
+      #recruiter-chat-panel {
+        left: 0 !important;
+        right: 0 !important;
+        bottom: 0 !important;
+        width: 100% !important;
+        max-width: 100vw !important;
+        height: 82vh !important;
+        max-height: 82dvh !important;
+        border-radius: 16px 16px 0 0 !important;
+        border-bottom: none !important;
+        border-left: none !important;
+        border-right: none !important;
+      }
+      #recruiter-chat-launcher {
+        right: 1rem !important;
+        bottom: 1rem !important;
+      }
+    }
+
     @media (max-width: 900px) {
       .hero-grid {
         grid-template-columns: 1fr !important;
@@ -102,16 +224,49 @@
       }
     }
 
+    /* Clean ATS-friendly single-column PDF / Print mode */
     @media print {
-      body {
-        background-color: #ffffff;
+      @page {
+        size: A4 portrait;
+        margin: 14mm 15mm;
       }
-      header, footer, .no-print, #toast-container {
+      body {
+        background-color: #ffffff !important;
+        color: #111827 !important;
+        font-size: 10pt !important;
+      }
+      header, footer, .no-print, #toast-container, #ai-drawer, #ai-drawer-backdrop, #blueprint-modal, #recruiter-chat-launcher, #recruiter-chat-panel {
         display: none !important;
+      }
+      .page-container {
+        max-width: 100% !important;
+        padding: 0 !important;
+      }
+      main {
+        padding: 0 !important;
       }
       .editorial-card {
         box-shadow: none !important;
-        border-color: #d1d5db !important;
+        border: none !important;
+        border-radius: 0 !important;
+        padding: 0 !important;
+        margin-bottom: 14px !important;
+        background: transparent !important;
+      }
+      .print-section-border {
+        border-bottom: 1px solid #d1d5db !important;
+        padding-bottom: 4px !important;
+        margin-bottom: 8px !important;
+      }
+      #print-only-header {
+        display: block !important;
+      }
+      .hide-on-print {
+        display: none !important;
+      }
+      .print-show-all-projects .project-pane {
+        display: block !important;
+        margin-bottom: 12px !important;
       }
     }
   </style>
@@ -119,44 +274,65 @@
 <body class="antialiased selection:bg-emerald-200/60 selection:text-brand-dark">
 
   <!-- Toast Notification Container -->
-  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none no-print"></div>
+  <div id="toast-container" class="fixed bottom-5 left-5 z-[70] flex flex-col gap-2 pointer-events-none no-print"></div>
+
+  <!-- ATS-Friendly Print-Only Header -->
+  <div id="print-only-header" class="hidden mb-4 border-b-2 border-brand-dark pb-3">
+    <h1 id="print-name" class="text-2xl font-extrabold text-brand-dark tracking-tight">Ansh Raj Krishna</h1>
+    <p id="print-tagline" class="text-xs font-semibold text-brand-green mt-0.5">Full-Stack Web Developer (MERN) &bull; MCA Candidate</p>
+    <p id="print-contact" class="text-xs text-slate-700 mt-1">Ghaziabad, UP, India | +91 9775948180 | krishnaanshraj@gmail.com | github.com/ansh-redeem-it</p>
+  </div>
 
   <!-- 1. HEADER / NAVBAR -->
-  <header class="sticky top-0 z-40 bg-brand-dark border-b-[3px] border-brand-green shadow-sm w-full">
+  <header class="sticky top-0 z-40 bg-brand-dark border-b-[3px] border-brand-green shadow-sm w-full no-print">
     <div class="page-container min-h-[76px] py-3 flex flex-wrap items-center justify-between gap-4">
       <!-- Brand / Name + Badge -->
       <a href="#home" class="flex flex-col leading-tight safe-child group">
         <div class="flex flex-wrap items-center gap-2.5">
           <span class="font-display text-xl sm:text-2xl font-bold tracking-tight text-white">
-            <span class="text-brand-emerald">Ansh</span> Raj Krishna
+            <span class="text-brand-emerald" id="nav-first-name">Ansh</span> <span id="nav-last-name">Raj Krishna</span>
           </span>
           <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 whitespace-nowrap">
             <span class="w-1.5 h-1.5 rounded-full bg-brand-emerald"></span>
             Available for Work
           </span>
         </div>
-        <span class="text-xs text-slate-300 font-medium mt-0.5">
+        <span id="nav-subtitle" class="text-xs text-slate-300 font-medium mt-0.5">
           Full-Stack Developer &amp; MCA Candidate
         </span>
       </a>
 
-      <!-- Navigation Links (wraps cleanly on mobile) -->
-      <nav class="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-semibold tracking-widest uppercase">
-        <a href="#home" class="nav-link active py-1 text-slate-300 hover:text-white transition-colors border-b-2 border-transparent">Home</a>
-        <a href="#projects" class="nav-link py-1 text-slate-300 hover:text-white transition-colors border-b-2 border-transparent">Projects</a>
-        <a href="#skills" class="nav-link py-1 text-slate-300 hover:text-white transition-colors border-b-2 border-transparent">Skills</a>
-        <a href="#experience" class="nav-link py-1 text-slate-300 hover:text-white transition-colors border-b-2 border-transparent">Experience</a>
-        <a href="#contact" class="nav-link py-1 text-slate-300 hover:text-white transition-colors border-b-2 border-transparent">Contact</a>
-      </nav>
+      <!-- Navigation & Action Buttons -->
+      <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+        <nav class="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs font-semibold tracking-widest uppercase">
+          <a href="#home" class="nav-link active py-1 text-slate-300 hover:text-white transition-colors border-b-2 border-transparent">Home</a>
+          <a href="#projects" class="nav-link py-1 text-slate-300 hover:text-white transition-colors border-b-2 border-transparent">Projects</a>
+          <a href="#skills" class="nav-link py-1 text-slate-300 hover:text-white transition-colors border-b-2 border-transparent">Skills</a>
+          <a href="#experience" class="nav-link py-1 text-slate-300 hover:text-white transition-colors border-b-2 border-transparent">Experience</a>
+          <a href="#contact" class="nav-link py-1 text-slate-300 hover:text-white transition-colors border-b-2 border-transparent">Contact</a>
+        </nav>
+
+        <div class="flex items-center gap-2">
+          <button onclick="openBlueprintModal()" class="px-3 py-1.5 rounded-md text-[11px] font-bold uppercase tracking-wider bg-brand-charcoal hover:bg-slate-700 text-slate-200 border border-slate-600 transition-colors" title="Learn how this AI Living CV works">
+            Tech Blueprint
+          </button>
+          <button onclick="openAiDrawer()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md text-[11px] font-bold uppercase tracking-wider bg-brand-green hover:bg-brand-greenHover text-white transition-colors shadow-sm">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+            </svg>
+            AI Assistant
+          </button>
+        </div>
+      </div>
     </div>
   </header>
 
   <!-- MAIN VERTICAL STACK -->
-  <main id="home" class="page-container py-8 sm:py-12 space-y-10 sm:space-y-12">
+  <main id="home" class="page-container py-8 sm:py-12 space-y-10 sm:space-y-12 print-show-all-projects">
 
-    <!-- 2. HERO CARD -->
-    <section class="editorial-card p-6 sm:p-8 lg:p-10 w-full">
-      <div class="hero-grid grid gap-8 items-start" style="grid-template-columns: 220px minmax(0, 1fr) 240px;">
+    <!-- 2. HERO CARD (3-Column Editorial Layout) -->
+    <section class="editorial-card p-6 sm:p-8 lg:p-10 w-full hide-on-print">
+      <div class="hero-grid grid gap-8 items-start" style="grid-template-columns: 220px minmax(0, 1fr) 250px;">
 
         <!-- Left: Portrait Frame -->
         <div class="safe-child flex flex-col items-center lg:items-start">
@@ -186,27 +362,27 @@
           <div class="font-display text-4xl sm:text-5xl font-extrabold text-brand-green tracking-tight leading-none">
             HELLO,
           </div>
-          <h1 class="font-display text-2xl sm:text-3xl font-bold text-brand-dark mt-2 tracking-tight">
+          <h1 id="hero-greeting" class="font-display text-2xl sm:text-3xl font-bold text-brand-dark mt-2 tracking-tight">
             I'm Ansh Raj Krishna.
           </h1>
-          <p class="text-sm font-medium text-slate-500 mt-1">
+          <p id="hero-tagline" class="text-sm font-medium text-slate-500 mt-1">
             Full-Stack Web Developer (MERN) &bull; MCA Candidate at Christ University, Delhi NCR
           </p>
 
-          <p class="text-slate-700 text-sm sm:text-[15px] leading-relaxed mt-5">
-            I am a Computer Applications graduate (BCA, 8.21 CGPA) and current MCA candidate at <strong>Christ University, Delhi NCR</strong>, focused on building responsive, maintainable full-stack web applications using the <strong>MERN stack</strong>.
-          </p>
-          <p class="text-slate-700 text-sm sm:text-[15px] leading-relaxed mt-3">
-            I also bring practical institutional experience from my Government of India–certified <strong>Graduate Apprenticeship at Canara Bank (2025–2026)</strong>, strengthening my discipline in operational workflows, documentation integrity, and customer service.
-          </p>
+          <div id="hero-bio" class="text-slate-700 text-sm sm:text-[15px] leading-relaxed mt-5 space-y-3">
+            <!-- Dynamically rendered from state.profile.bio -->
+          </div>
 
           <div class="mt-7 flex flex-wrap items-center gap-3 no-print">
-            <a href="#projects" class="inline-flex items-center justify-center px-6 py-2.5 rounded-md bg-brand-green hover:bg-brand-greenHover text-white text-xs font-bold tracking-widest uppercase transition-colors">
+            <a href="#projects" class="inline-flex items-center justify-center px-5 py-2.5 rounded-md bg-brand-green hover:bg-brand-greenHover text-white text-xs font-bold tracking-widest uppercase transition-colors">
               View Projects
             </a>
-            <a href="#contact" class="inline-flex items-center justify-center px-6 py-2.5 rounded-md bg-white hover:bg-brand-greenLight text-brand-dark border border-slate-300 hover:border-brand-green text-xs font-bold tracking-widest uppercase transition-colors">
-              Contact Me
-            </a>
+            <button onclick="openAiDrawer()" class="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-md bg-brand-dark hover:bg-brand-charcoal text-white text-xs font-bold tracking-widest uppercase transition-colors">
+              Update with AI
+            </button>
+            <button onclick="window.print()" class="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-md bg-white hover:bg-brand-greenLight text-brand-dark border border-slate-300 hover:border-brand-green text-xs font-bold tracking-widest uppercase transition-colors">
+              Print / Save PDF
+            </button>
           </div>
         </div>
 
@@ -214,28 +390,33 @@
         <div class="hero-meta-col safe-child border-l border-brand-border pl-6 space-y-4 text-sm">
           <div>
             <div class="text-[11px] font-bold uppercase tracking-wider text-brand-green mb-0.5">Available For</div>
-            <div class="text-slate-700 leading-snug">
-              Full-Stack Development, React &amp; Node.js, Web Engineering
-            </div>
+            <div id="meta-available" class="text-slate-700 leading-snug"></div>
           </div>
 
           <div>
             <div class="text-[11px] font-bold uppercase tracking-wider text-brand-green mb-0.5">Location</div>
-            <div class="text-slate-700">Ghaziabad, UP, India</div>
+            <div id="meta-location" class="text-slate-700"></div>
+          </div>
+
+          <div>
+            <div class="text-[11px] font-bold uppercase tracking-wider text-brand-green mb-0.5">GitHub</div>
+            <a id="meta-github-link" href="https://github.com/ansh-redeem-it" target="_blank" rel="noopener noreferrer" class="text-slate-800 hover:text-brand-green font-medium underline underline-offset-2 text-xs break-all">
+              github.com/ansh-redeem-it
+            </a>
           </div>
 
           <div>
             <div class="text-[11px] font-bold uppercase tracking-wider text-brand-green mb-1">Phone</div>
-            <button onclick="copyToClipboard('+91 9775948180', 'Phone number')" class="w-full text-left flex items-center justify-between gap-2 px-3 py-1.5 rounded-md bg-brand-canvas hover:bg-brand-greenLight border border-brand-border hover:border-brand-green/40 text-slate-800 text-xs font-medium transition-colors group">
-              <span class="safe-child">+91 9775948180</span>
+            <button id="meta-phone-btn" onclick="copyToClipboard(cvState.profile.phone, 'Phone number')" class="w-full text-left flex items-center justify-between gap-2 px-3 py-1.5 rounded-md bg-brand-canvas hover:bg-brand-greenLight border border-brand-border hover:border-brand-green/40 text-slate-800 text-xs font-medium transition-colors">
+              <span id="meta-phone" class="safe-child"></span>
               <span class="text-[10px] font-bold uppercase text-brand-green shrink-0">Copy</span>
             </button>
           </div>
 
           <div>
             <div class="text-[11px] font-bold uppercase tracking-wider text-brand-green mb-1">Email</div>
-            <button onclick="copyToClipboard('krishnaanshraj@gmail.com', 'Email address')" class="w-full text-left flex items-center justify-between gap-2 px-3 py-1.5 rounded-md bg-brand-canvas hover:bg-brand-greenLight border border-brand-border hover:border-brand-green/40 text-slate-800 text-xs font-medium transition-colors group">
-              <span class="safe-child break-all">krishnaanshraj@gmail.com</span>
+            <button id="meta-email-btn" onclick="copyToClipboard(cvState.profile.email, 'Email address')" class="w-full text-left flex items-center justify-between gap-2 px-3 py-1.5 rounded-md bg-brand-canvas hover:bg-brand-greenLight border border-brand-border hover:border-brand-green/40 text-slate-800 text-xs font-medium transition-colors">
+              <span id="meta-email" class="safe-child break-all"></span>
               <span class="text-[10px] font-bold uppercase text-brand-green shrink-0">Copy</span>
             </button>
           </div>
@@ -244,300 +425,116 @@
       </div>
     </section>
 
-    <!-- 3. QUICK HIGHLIGHTS ROW (3 Equal Horizontal Cards) -->
-    <section class="w-full">
+    <!-- 3. QUICK HIGHLIGHTS ROW -->
+    <section class="w-full hide-on-print">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
         <div class="editorial-card p-6 safe-child">
           <div class="text-[11px] font-bold uppercase tracking-widest text-brand-green mb-2">Experience</div>
-          <h3 class="font-display font-bold text-brand-dark text-base">Canara Bank Graduate Apprentice</h3>
-          <p class="text-xs font-medium text-slate-500 mt-1 mb-2">2025–2026 &bull; NATS (Govt. of India)</p>
-          <p class="text-sm text-slate-700 leading-relaxed">
-            Supported core branch banking operations, customer service workflows, digital banking guidance, and documentation accuracy.
-          </p>
+          <h3 id="hl-exp-title" class="font-display font-bold text-brand-dark text-base"></h3>
+          <p id="hl-exp-meta" class="text-xs font-medium text-slate-500 mt-1 mb-2"></p>
+          <p id="hl-exp-desc" class="text-sm text-slate-700 leading-relaxed"></p>
         </div>
 
         <div class="editorial-card p-6 safe-child">
           <div class="text-[11px] font-bold uppercase tracking-widest text-brand-green mb-2">Featured Projects</div>
-          <h3 class="font-display font-bold text-brand-dark text-base">NeevX &amp; UBGB EWC</h3>
-          <p class="text-xs font-medium text-slate-500 mt-1 mb-2">MERN Portal &amp; Banking ERP/HRMS</p>
-          <p class="text-sm text-slate-700 leading-relaxed">
-            All-in-one college portal (<strong>NeevX</strong>) and integrated employee welfare &amp; banking operations platform (<strong>UBGB EWC</strong>).
-          </p>
+          <h3 id="hl-proj-title" class="font-display font-bold text-brand-dark text-base"></h3>
+          <p id="hl-proj-meta" class="text-xs font-medium text-slate-500 mt-1 mb-2"></p>
+          <p id="hl-proj-desc" class="text-sm text-slate-700 leading-relaxed"></p>
         </div>
 
         <div class="editorial-card p-6 safe-child">
           <div class="text-[11px] font-bold uppercase tracking-widest text-brand-green mb-2">Education &amp; Sports</div>
-          <h3 class="font-display font-bold text-brand-dark text-base">BCA 8.21 CGPA &bull; MCA</h3>
-          <p class="text-xs font-medium text-slate-500 mt-1 mb-2">Patna Science College &bull; Christ University</p>
-          <p class="text-sm text-slate-700 leading-relaxed">
-            Strong CS foundations and competitive team play in <strong>Pedagogy League Basketball</strong>.
-          </p>
+          <h3 id="hl-edu-title" class="font-display font-bold text-brand-dark text-base"></h3>
+          <p id="hl-edu-meta" class="text-xs font-medium text-slate-500 mt-1 mb-2"></p>
+          <p id="hl-edu-desc" class="text-sm text-slate-700 leading-relaxed"></p>
         </div>
       </div>
     </section>
 
     <!-- 4. PROJECTS SECTION (#projects) -->
     <section id="projects" class="w-full space-y-5">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 print-section-border">
         <div class="safe-child">
-          <div class="text-xs font-bold uppercase tracking-widest text-brand-green mb-1">Featured Projects</div>
+          <div class="text-xs font-bold uppercase tracking-widest text-brand-green mb-1 hide-on-print">Featured Projects</div>
           <h2 id="active-project-heading" class="font-display text-2xl sm:text-3xl font-bold text-brand-dark tracking-tight">
-            NeevX: All-in-One College Portal
+            Projects
           </h2>
         </div>
 
-        <div class="flex flex-wrap items-center gap-2 no-print" role="tablist" aria-label="Select Project">
-          <button type="button" data-project="neevx" class="project-switch-btn active px-4 py-2 rounded-md text-xs font-bold uppercase tracking-wider border border-brand-border bg-white text-slate-700 hover:border-brand-dark transition-colors">
-            01. NeevX (MCA)
-          </button>
-          <button type="button" data-project="ubgb" class="project-switch-btn px-4 py-2 rounded-md text-xs font-bold uppercase tracking-wider border border-brand-border bg-white text-slate-700 hover:border-brand-dark transition-colors">
-            02. UBGB EWC (BCA)
-          </button>
+        <div id="project-switcher-bar" class="flex flex-wrap items-center gap-2 no-print" role="tablist" aria-label="Select Project">
+          <!-- Dynamically populated project switch buttons -->
         </div>
       </div>
 
-      <!-- PROJECT 1: NeevX -->
-      <div id="project-neevx" class="project-pane editorial-card overflow-hidden">
-        <div class="p-6 sm:p-8 border-b border-brand-border">
-          <div class="flex flex-wrap items-center gap-2 mb-3">
-            <span class="text-xs font-semibold uppercase tracking-wider text-brand-green bg-brand-greenLight border border-brand-green/20 px-3 py-1 rounded-full">
-              MCA Full-Stack Project &bull; MERN Stack
-            </span>
-          </div>
-          <p class="text-sm sm:text-[15px] text-slate-700 leading-relaxed">
-            <strong>NeevX</strong> is an all-in-one college portal built to unify student notices, academic resources, and campus workflows inside one clean, responsive web application.
-          </p>
-
-          <!-- Horizontal Tabs -->
-          <div class="mt-6 flex flex-wrap gap-2 no-print" role="tablist" aria-label="NeevX Tabs">
-            <button type="button" data-neevx-tab="overview" class="neevx-tab-btn tab-btn active px-4 py-2 rounded-md text-xs font-semibold uppercase tracking-wider border border-brand-border bg-white text-slate-700 hover:border-brand-green transition-colors">
-              Overview
-            </button>
-            <button type="button" data-neevx-tab="frontend" class="neevx-tab-btn tab-btn px-4 py-2 rounded-md text-xs font-semibold uppercase tracking-wider border border-brand-border bg-white text-slate-700 hover:border-brand-green transition-colors">
-              Frontend &amp; Recharts
-            </button>
-            <button type="button" data-neevx-tab="backend" class="neevx-tab-btn tab-btn px-4 py-2 rounded-md text-xs font-semibold uppercase tracking-wider border border-brand-border bg-white text-slate-700 hover:border-brand-green transition-colors">
-              Backend &amp; APIs
-            </button>
-            <button type="button" data-neevx-tab="auth" class="neevx-tab-btn tab-btn px-4 py-2 rounded-md text-xs font-semibold uppercase tracking-wider border border-brand-border bg-white text-slate-700 hover:border-brand-green transition-colors">
-              Auth &amp; Security
-            </button>
-            <button type="button" data-neevx-tab="database" class="neevx-tab-btn tab-btn px-4 py-2 rounded-md text-xs font-semibold uppercase tracking-wider border border-brand-border bg-white text-slate-700 hover:border-brand-green transition-colors">
-              Database
-            </button>
-          </div>
-        </div>
-
-        <div id="neevx-tab-panel" class="p-6 sm:p-8 bg-[#faf9f5] safe-child">
-          <!-- Dynamically populated -->
-        </div>
-      </div>
-
-      <!-- PROJECT 2: UBGB EWC -->
-      <div id="project-ubgb" class="project-pane hidden editorial-card overflow-hidden">
-        <div class="p-6 sm:p-8 border-b border-brand-border">
-          <div class="flex flex-wrap items-center gap-2 mb-3">
-            <span class="text-xs font-semibold uppercase tracking-wider text-brand-green bg-brand-greenLight border border-brand-green/20 px-3 py-1 rounded-full">
-              BCA Capstone (2021–24) &bull; Patna Science College, Patna University
-            </span>
-          </div>
-          <p class="text-sm sm:text-[15px] text-slate-700 leading-relaxed">
-            <strong>UBGB EWC (Uttar Bihar Gramin Bank Employee Welfare Council)</strong> is an integrated digital platform designed to streamline operational efficiency, employee management, and internal communication within Uttar Bihar Gramin Bank.
-          </p>
-
-          <!-- Horizontal Tabs -->
-          <div class="mt-6 flex flex-wrap gap-2 no-print" role="tablist" aria-label="UBGB EWC Tabs">
-            <button type="button" data-ubgb-tab="objectives" class="ubgb-tab-btn tab-btn active px-4 py-2 rounded-md text-xs font-semibold uppercase tracking-wider border border-brand-border bg-white text-slate-700 hover:border-brand-green transition-colors">
-              Overview &amp; Objectives
-            </button>
-            <button type="button" data-ubgb-tab="categories" class="ubgb-tab-btn tab-btn px-4 py-2 rounded-md text-xs font-semibold uppercase tracking-wider border border-brand-border bg-white text-slate-700 hover:border-brand-green transition-colors">
-              Categories &amp; Features
-            </button>
-            <button type="button" data-ubgb-tab="modules" class="ubgb-tab-btn tab-btn px-4 py-2 rounded-md text-xs font-semibold uppercase tracking-wider border border-brand-border bg-white text-slate-700 hover:border-brand-green transition-colors">
-              Core Modules (1–8 + 13)
-            </button>
-            <button type="button" data-ubgb-tab="techstack" class="ubgb-tab-btn tab-btn px-4 py-2 rounded-md text-xs font-semibold uppercase tracking-wider border border-brand-border bg-white text-slate-700 hover:border-brand-green transition-colors">
-              Tech Stack
-            </button>
-            <button type="button" data-ubgb-tab="lifecycle" class="ubgb-tab-btn tab-btn px-4 py-2 rounded-md text-xs font-semibold uppercase tracking-wider border border-brand-border bg-white text-slate-700 hover:border-brand-green transition-colors">
-              Development Lifecycle (9 Stages)
-            </button>
-          </div>
-        </div>
-
-        <div id="ubgb-tab-panel" class="p-6 sm:p-8 bg-[#faf9f5] safe-child">
-          <!-- Dynamically populated -->
-        </div>
+      <div id="projects-container" class="space-y-5">
+        <!-- Dynamically populated project cards -->
       </div>
     </section>
 
-    <!-- 5. TECHNICAL SKILLS SECTION (#skills) - Full-width 2x2 Grid -->
+    <!-- 5. TECHNICAL SKILLS SECTION (#skills) -->
     <section id="skills" class="w-full space-y-5">
-      <div class="safe-child">
-        <div class="text-xs font-bold uppercase tracking-widest text-brand-green mb-1">Capabilities</div>
+      <div class="safe-child print-section-border">
+        <div class="text-xs font-bold uppercase tracking-widest text-brand-green mb-1 hide-on-print">Capabilities</div>
         <h2 class="font-display text-2xl sm:text-3xl font-bold text-brand-dark tracking-tight">Technical Skills</h2>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-        <!-- Frontend & Mobile -->
-        <div class="editorial-card p-6 safe-child">
-          <h3 class="text-xs font-bold uppercase tracking-widest text-brand-green border-b border-brand-border pb-2.5 mb-4">
-            Frontend &amp; Mobile
-          </h3>
-          <div class="flex flex-wrap gap-2">
-            <span class="px-3 py-1.5 rounded-md text-xs font-semibold bg-brand-canvas border border-brand-border text-slate-800">HTML5</span>
-            <span class="px-3 py-1.5 rounded-md text-xs font-semibold bg-brand-canvas border border-brand-border text-slate-800">CSS3</span>
-            <span class="px-3 py-1.5 rounded-md text-xs font-semibold bg-brand-canvas border border-brand-border text-slate-800">JavaScript</span>
-            <span class="px-3 py-1.5 rounded-md text-xs font-semibold bg-brand-canvas border border-brand-border text-slate-800">React.js</span>
-            <span class="px-3 py-1.5 rounded-md text-xs font-semibold bg-brand-canvas border border-brand-border text-slate-800">Recharts</span>
-            <span class="px-3 py-1.5 rounded-md text-xs font-semibold bg-brand-canvas border border-brand-border text-slate-800">Flutter</span>
-            <span class="px-3 py-1.5 rounded-md text-xs font-semibold bg-brand-canvas border border-brand-border text-slate-800">Dart</span>
-          </div>
-        </div>
-
-        <!-- Backend & APIs -->
-        <div class="editorial-card p-6 safe-child">
-          <h3 class="text-xs font-bold uppercase tracking-widest text-brand-green border-b border-brand-border pb-2.5 mb-4">
-            Backend &amp; APIs
-          </h3>
-          <div class="flex flex-wrap gap-2">
-            <span class="px-3 py-1.5 rounded-md text-xs font-semibold bg-brand-canvas border border-brand-border text-slate-800">Node.js</span>
-            <span class="px-3 py-1.5 rounded-md text-xs font-semibold bg-brand-canvas border border-brand-border text-slate-800">Express.js</span>
-            <span class="px-3 py-1.5 rounded-md text-xs font-semibold bg-brand-canvas border border-brand-border text-slate-800">REST APIs</span>
-            <span class="px-3 py-1.5 rounded-md text-xs font-semibold bg-brand-canvas border border-brand-border text-slate-800">JSON</span>
-            <span class="px-3 py-1.5 rounded-md text-xs font-semibold bg-brand-canvas border border-brand-border text-slate-800">JWT</span>
-            <span class="px-3 py-1.5 rounded-md text-xs font-semibold bg-brand-canvas border border-brand-border text-slate-800">bcrypt</span>
-          </div>
-        </div>
-
-        <!-- Database & Cloud -->
-        <div class="editorial-card p-6 safe-child">
-          <h3 class="text-xs font-bold uppercase tracking-widest text-brand-green border-b border-brand-border pb-2.5 mb-4">
-            Database &amp; Cloud
-          </h3>
-          <div class="flex flex-wrap gap-2">
-            <span class="px-3 py-1.5 rounded-md text-xs font-semibold bg-brand-canvas border border-brand-border text-slate-800">MongoDB</span>
-            <span class="px-3 py-1.5 rounded-md text-xs font-semibold bg-brand-canvas border border-brand-border text-slate-800">SQL</span>
-            <span class="px-3 py-1.5 rounded-md text-xs font-semibold bg-brand-canvas border border-brand-border text-slate-800">Firebase (Firestore &amp; Auth)</span>
-          </div>
-        </div>
-
-        <!-- Languages & Tools -->
-        <div class="editorial-card p-6 safe-child">
-          <h3 class="text-xs font-bold uppercase tracking-widest text-brand-green border-b border-brand-border pb-2.5 mb-4">
-            Languages &amp; Tools
-          </h3>
-          <div class="flex flex-wrap gap-2">
-            <span class="px-3 py-1.5 rounded-md text-xs font-semibold bg-brand-canvas border border-brand-border text-slate-800">C</span>
-            <span class="px-3 py-1.5 rounded-md text-xs font-semibold bg-brand-canvas border border-brand-border text-slate-800">Git</span>
-            <span class="px-3 py-1.5 rounded-md text-xs font-semibold bg-brand-canvas border border-brand-border text-slate-800">GitHub</span>
-            <span class="px-3 py-1.5 rounded-md text-xs font-semibold bg-brand-canvas border border-brand-border text-slate-800">Postman</span>
-            <span class="px-3 py-1.5 rounded-md text-xs font-semibold bg-brand-canvas border border-brand-border text-slate-800">VS Code</span>
-            <span class="px-3 py-1.5 rounded-md text-xs font-semibold bg-brand-canvas border border-brand-border text-slate-800">Android Studio</span>
-          </div>
-        </div>
+      <div id="skills-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Dynamically populated categorized skills -->
       </div>
     </section>
 
-    <!-- 6. EXPERIENCE & EDUCATION SECTION (#experience) - Full-width Stacked Horizontal Cards -->
+    <!-- 6. EXPERIENCE & EDUCATION SECTION (#experience) -->
     <section id="experience" class="w-full space-y-6">
-      <div class="safe-child">
-        <div class="text-xs font-bold uppercase tracking-widest text-brand-green mb-1">Background</div>
+      <div class="safe-child print-section-border">
+        <div class="text-xs font-bold uppercase tracking-widest text-brand-green mb-1 hide-on-print">Background</div>
         <h2 class="font-display text-2xl sm:text-3xl font-bold text-brand-dark tracking-tight">Experience &amp; Education</h2>
       </div>
 
       <!-- Experience Group -->
       <div class="space-y-3">
         <h3 class="text-xs font-bold uppercase tracking-widest text-slate-500">Professional Experience</h3>
-        <div class="editorial-card p-6 sm:p-7 flex flex-col md:flex-row gap-5 md:gap-8 items-start">
-          <div class="md:w-56 shrink-0 safe-child space-y-1.5">
-            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-brand-greenLight text-brand-green border border-brand-green/20">
-              2025 – 2026
-            </span>
-            <div class="text-xs font-semibold text-slate-500">NATS, Govt. of India</div>
-            <div class="text-xs text-slate-400">Apprentices Act, 1961</div>
-          </div>
-          <div class="flex-1 safe-child">
-            <h4 class="font-display text-lg font-bold text-brand-dark">Graduate Apprentice — Canara Bank</h4>
-            <p class="text-sm text-slate-700 leading-relaxed mt-2">
-              Engaged under the National Apprenticeship Training Scheme (NATS), Government of India, supporting daily branch-level banking operations and compliance.
-            </p>
-            <ul class="list-disc pl-5 mt-3 space-y-1.5 text-sm text-slate-700 leading-relaxed">
-              <li>Supported branch-level banking operations and core financial service workflows.</li>
-              <li>Assisted with customer service workflows and digital banking guidance.</li>
-              <li>Maintained documentation accuracy, KYC verification integrity, and institutional confidentiality.</li>
-            </ul>
-          </div>
+        <div id="experience-list" class="space-y-4">
+          <!-- Dynamically populated -->
         </div>
       </div>
 
       <!-- Education Group -->
       <div class="space-y-3 pt-2">
         <h3 class="text-xs font-bold uppercase tracking-widest text-slate-500">Education</h3>
-
-        <!-- MCA -->
-        <div class="editorial-card p-6 sm:p-7 flex flex-col md:flex-row gap-5 md:gap-8 items-start">
-          <div class="md:w-56 shrink-0 safe-child space-y-1.5">
-            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-brand-greenLight text-brand-green border border-brand-green/20">
-              2026 – Present
-            </span>
-            <div class="text-xs font-semibold text-slate-500">Postgraduate Degree</div>
-          </div>
-          <div class="flex-1 safe-child">
-            <h4 class="font-display text-lg font-bold text-brand-dark">Master of Computer Applications (MCA)</h4>
-            <div class="text-sm font-semibold text-brand-green mt-0.5">Christ University, Delhi NCR</div>
-            <p class="text-sm text-slate-700 leading-relaxed mt-2">
-              Focus on full-stack web engineering, database systems, software architecture, and scalable application development.
-            </p>
-          </div>
-        </div>
-
-        <!-- BCA -->
-        <div class="editorial-card p-6 sm:p-7 flex flex-col md:flex-row gap-5 md:gap-8 items-start">
-          <div class="md:w-56 shrink-0 safe-child space-y-1.5">
-            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-700 border border-slate-200">
-              2021 – 2024
-            </span>
-            <div>
-              <span class="inline-block px-2.5 py-0.5 rounded-md text-xs font-bold bg-brand-greenLight text-brand-green border border-brand-green/20">
-                CGPA: 8.21
-              </span>
-            </div>
-          </div>
-          <div class="flex-1 safe-child">
-            <h4 class="font-display text-lg font-bold text-brand-dark">Bachelor of Computer Applications (BCA)</h4>
-            <div class="text-sm font-semibold text-brand-green mt-0.5">Patna Science College, Patna University</div>
-            <p class="text-sm text-slate-700 leading-relaxed mt-2">
-              Graduated with 8.21 CGPA, building strong core foundations in C programming, SQL, relational databases, and software development fundamentals.
-            </p>
-          </div>
+        <div id="education-list" class="space-y-4">
+          <!-- Dynamically populated -->
         </div>
       </div>
     </section>
 
-    <!-- 7. EXTRACURRICULARS SECTION (#extracurriculars) -->
-    <section id="extracurriculars" class="w-full">
-      <div class="editorial-card p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
-        <div class="flex-1 safe-child space-y-1.5">
-          <div class="text-xs font-bold uppercase tracking-widest text-brand-green">Extracurriculars</div>
-          <h2 class="font-display text-xl sm:text-2xl font-bold text-brand-dark">Basketball — Pedagogy League</h2>
-          <p class="text-sm text-slate-700 leading-relaxed max-w-3xl">
-            Active competitive basketball participant in the Pedagogy League—strengthening teamwork, on-court strategy, communication, and discipline under pressure.
-          </p>
+    <!-- 7. CERTIFICATIONS & ACHIEVEMENTS SECTION (#certifications) -->
+    <section id="certifications" class="w-full space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 print-section-border">
+        <div class="safe-child">
+          <div class="text-xs font-bold uppercase tracking-widest text-brand-green mb-1 hide-on-print">Continuous Learning</div>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-brand-dark tracking-tight">Certifications &amp; Achievements</h2>
         </div>
+        <button onclick="openAiDrawer('Add certification Coursera Python for Everybody 2026')" class="no-print text-xs font-semibold text-brand-green hover:underline underline-offset-4">
+          + Add via AI Assistant
+        </button>
+      </div>
 
-        <div class="flex flex-wrap items-center gap-2 shrink-0">
-          <span class="px-3.5 py-1.5 rounded-md text-xs font-bold uppercase tracking-wider bg-brand-canvas border border-brand-border text-slate-700">Teamwork</span>
-          <span class="px-3.5 py-1.5 rounded-md text-xs font-bold uppercase tracking-wider bg-brand-canvas border border-brand-border text-slate-700">Strategy</span>
-          <span class="px-3.5 py-1.5 rounded-md text-xs font-bold uppercase tracking-wider bg-brand-canvas border border-brand-border text-slate-700">Discipline</span>
-        </div>
+      <div id="certifications-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Dynamically populated -->
+      </div>
+    </section>
+
+    <!-- 8. EXTRACURRICULARS SECTION (#extracurriculars) -->
+    <section id="extracurriculars" class="w-full">
+      <div id="extracurriculars-list" class="space-y-4">
+        <!-- Dynamically populated -->
       </div>
     </section>
 
   </main>
 
-  <!-- 8. CONTACT & FOOTER -->
-  <footer id="contact" class="w-full bg-brand-dark border-t-[3px] border-brand-green text-slate-300 mt-10">
+  <!-- 9. CONTACT & FOOTER -->
+  <footer id="contact" class="w-full bg-brand-dark border-t-[3px] border-brand-green text-slate-300 mt-10 no-print">
     <div class="page-container py-12">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-8">
         <div class="safe-child">
@@ -549,43 +546,1038 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-3">
-          <button onclick="copyToClipboard('krishnaanshraj@gmail.com', 'Email address')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-brand-green hover:bg-brand-greenHover text-white text-xs font-bold tracking-wide transition-colors">
+          <button onclick="copyToClipboard(cvState.profile.email, 'Email address')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-brand-green hover:bg-brand-greenHover text-white text-xs font-bold tracking-wide transition-colors">
             <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
             </svg>
-            <span class="break-all">krishnaanshraj@gmail.com</span>
+            <span id="footer-email" class="break-all"></span>
           </button>
 
-          <button onclick="copyToClipboard('+91 9775948180', 'Phone number')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-brand-charcoal hover:bg-slate-700 text-white border border-slate-600 text-xs font-bold tracking-wide transition-colors">
+          <button onclick="copyToClipboard(cvState.profile.phone, 'Phone number')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-brand-charcoal hover:bg-slate-700 text-white border border-slate-600 text-xs font-bold tracking-wide transition-colors">
             <svg class="w-4 h-4 text-brand-emerald shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
             </svg>
-            <span>+91 9775948180</span>
+            <span id="footer-phone"></span>
           </button>
         </div>
       </div>
 
-      <div class="border-t border-slate-700/70 mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
-        <div>&copy; <span id="year"></span> Ansh Raj Krishna. All rights reserved.</div>
-        <div>Ghaziabad, UP, India &bull; <a href="#home" class="text-slate-300 hover:text-white underline underline-offset-4">Back to top</a></div>
+      <!-- Data Persistence & Utility Bar -->
+      <div class="border-t border-slate-700/70 mt-8 pt-5 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="exportStateJson()" class="px-3 py-1.5 rounded bg-brand-charcoal hover:bg-slate-700 border border-slate-600 text-[11px] font-semibold text-slate-200 transition-colors">
+            Export JSON
+          </button>
+          <label class="px-3 py-1.5 rounded bg-brand-charcoal hover:bg-slate-700 border border-slate-600 text-[11px] font-semibold text-slate-200 transition-colors cursor-pointer">
+            Import JSON
+            <input id="import-json-input" type="file" accept="application/json" class="hidden" onchange="importStateJson(event)" />
+          </label>
+          <button onclick="undoLastChange()" class="px-3 py-1.5 rounded bg-brand-charcoal hover:bg-slate-700 border border-slate-600 text-[11px] font-semibold text-emerald-300 transition-colors">
+            Undo Last Change
+          </button>
+          <button onclick="resetToDefault()" class="px-3 py-1.5 rounded bg-brand-charcoal hover:bg-red-900/50 border border-slate-600 text-[11px] font-semibold text-slate-300 transition-colors">
+            Reset Default
+          </button>
+        </div>
+
+        <div class="text-xs text-slate-400">
+          &copy; <span id="year"></span> Ansh Raj Krishna &bull; <a href="#home" class="text-slate-300 hover:text-white underline underline-offset-4">Back to top</a>
+        </div>
       </div>
     </div>
   </footer>
 
+  <!-- RECRUITER Q&A CHATBOT LAUNCHER (Public Read-Only Mode) -->
+  <button id="recruiter-chat-launcher" type="button" aria-label="Open Recruiter Q&A Assistant: Ask about Ansh" aria-expanded="false" aria-controls="recruiter-chat-panel" class="no-print fixed bottom-6 right-6 z-40 inline-flex items-center gap-2.5 px-4 py-3 rounded-full bg-brand-dark hover:bg-brand-charcoal text-white border border-brand-emerald/70 shadow-xl transition-all hover:scale-[1.04] focus:outline-none focus:ring-2 focus:ring-brand-emerald focus:ring-offset-2">
+    <span class="w-2.5 h-2.5 rounded-full bg-brand-emerald rq-status-pulse shrink-0"></span>
+    <span class="text-xs font-bold tracking-wide whitespace-nowrap">Ask about Ansh</span>
+    <svg class="w-4 h-4 text-emerald-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
+    </svg>
+  </button>
+
+  <!-- RECRUITER Q&A CHATBOT DRAWER (Read-Only Public Q&A — Separate from Owner AI Updater) -->
+  <section id="recruiter-chat-panel" role="dialog" aria-modal="false" aria-label="Ansh's Portfolio Assistant" class="no-print fixed bottom-6 right-6 z-[45] flex flex-col bg-brand-canvas rounded-xl border border-brand-border shadow-2xl overflow-hidden">
+    <!-- Chat Header -->
+    <div class="bg-brand-dark text-white px-4 py-3 border-b-[3px] border-brand-green flex items-center justify-between gap-2 shrink-0">
+      <div class="min-w-0">
+        <div class="flex items-center gap-2">
+          <span id="rq-mode-dot" class="w-2 h-2 rounded-full bg-brand-emerald shrink-0"></span>
+          <h2 class="font-display font-bold text-sm leading-tight truncate">Ansh's Portfolio Assistant</h2>
+        </div>
+        <div class="flex items-center gap-1.5 mt-0.5">
+          <span id="rq-mode-label" class="text-[11px] text-emerald-300 font-medium">Instant Q&amp;A</span>
+          <span class="text-slate-500 text-[10px]">&bull;</span>
+          <span class="text-[10px] text-slate-300">Read-only recruiter guide</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1 shrink-0">
+        <!-- Optional Gemini API Settings Toggle -->
+        <button id="rq-settings-toggle" type="button" title="Optional Gemini API settings" aria-label="Toggle Gemini API settings" aria-expanded="false" class="p-1.5 rounded-md text-slate-300 hover:text-white hover:bg-brand-charcoal transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+          </svg>
+        </button>
+        <!-- Reset Chat -->
+        <button id="rq-reset-btn" type="button" title="Reset conversation" aria-label="Reset conversation" class="p-1.5 rounded-md text-slate-300 hover:text-white hover:bg-brand-charcoal transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+          </svg>
+        </button>
+        <!-- Close -->
+        <button id="rq-close-btn" type="button" title="Close chat" aria-label="Close chat" class="p-1.5 rounded-md text-slate-300 hover:text-white hover:bg-brand-charcoal transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible Optional Gemini API Settings Panel -->
+    <div id="rq-settings-panel" class="rq-settings-panel bg-[#242d3a] text-slate-200 border-b border-slate-700/80 shrink-0">
+      <div class="p-3.5 space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-300">Optional Gemini API Mode</span>
+          <span id="rq-key-status" class="text-[10px] font-mono text-slate-300">Local Engine Active</span>
+        </div>
+        <p class="text-[11px] text-slate-300 leading-snug">
+          Stored in <code class="bg-slate-800 px-1 py-0.5 rounded text-emerald-300">sessionStorage</code> only (never hardcoded). Leave blank to use Instant Local Q&amp;A.
+        </p>
+        <div class="flex items-center gap-1.5">
+          <input id="rq-api-key-input" type="password" autocomplete="off" placeholder="Paste Gemini API key..." class="flex-1 min-w-0 rounded-md bg-slate-900/90 border border-slate-600 px-2.5 py-1.5 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-brand-emerald" />
+          <button id="rq-save-key-btn" type="button" class="px-2.5 py-1.5 rounded-md bg-brand-green hover:bg-brand-greenHover text-white text-[11px] font-bold transition-colors shrink-0">
+            Save
+          </button>
+          <button id="rq-clear-key-btn" type="button" class="px-2 py-1.5 rounded-md bg-slate-700 hover:bg-slate-600 text-slate-200 text-[11px] font-semibold transition-colors shrink-0">
+            Clear
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scrollable Message Area -->
+    <div id="recruiter-chat-messages" role="log" aria-live="polite" class="flex-1 overflow-y-auto px-3.5 py-4 space-y-3 bg-brand-canvas">
+      <!-- Dynamically populated messages & quick-prompt chips -->
+    </div>
+
+    <!-- Input Bar -->
+    <form id="rq-chat-form" class="p-3 bg-white border-t border-brand-border shrink-0">
+      <div class="flex items-center gap-2">
+        <input id="rq-chat-input" type="text" maxlength="500" autocomplete="off" placeholder="Ask about skills, NeevX, CGPA, contact..." aria-label="Ask a question about Ansh Raj Krishna" class="flex-1 min-w-0 rounded-lg border border-brand-border bg-brand-canvas/60 px-3 py-2 text-xs sm:text-[13px] text-slate-800 placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-emerald/40 focus:border-brand-green transition-colors" />
+        <button id="rq-send-btn" type="submit" aria-label="Send message" class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-brand-green hover:bg-brand-greenHover disabled:opacity-50 text-white transition-colors shrink-0">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
+          </svg>
+        </button>
+      </div>
+      <div class="mt-1.5 flex items-center justify-between text-[10px] text-slate-400 px-0.5">
+        <span>Grounded strictly in Ansh's verified profile</span>
+        <span>Press Enter to send</span>
+      </div>
+    </form>
+  </section>
+
+  <!-- AI RESUME ASSISTANT SLIDE-OVER DRAWER -->
+  <div id="ai-drawer-backdrop" onclick="closeAiDrawer()" class="modal-backdrop no-print fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-[2px] opacity-0 pointer-events-none"></div>
+
+  <aside id="ai-drawer" class="no-print fixed top-0 right-0 z-50 h-full w-full max-w-md bg-white shadow-2xl border-l border-brand-border transform translate-x-full flex flex-col">
+    <!-- Drawer Header -->
+    <div class="bg-brand-dark text-white px-5 py-4 border-b-[3px] border-brand-green flex items-center justify-between gap-3">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-brand-emerald"></span>
+          <h2 class="font-display font-bold text-base">AI Resume Assistant</h2>
+        </div>
+        <p class="text-[11px] text-slate-300 mt-0.5">Powered by Gemini API &bull; Live JSON Patch Updates</p>
+      </div>
+      <button onclick="closeAiDrawer()" class="p-1.5 rounded-md hover:bg-brand-charcoal text-slate-300 hover:text-white transition-colors" aria-label="Close AI Assistant">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Drawer Body -->
+    <div class="flex-1 overflow-y-auto p-5 space-y-5 bg-[#faf9f5]">
+      <!-- Quick Prompt Chips -->
+      <div>
+        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">Quick Prompts</div>
+        <div class="flex flex-wrap gap-1.5">
+          <button onclick="setAiPrompt('Add a skill Python under Languages & Tools')" class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-white border border-brand-border hover:border-brand-green text-slate-700 transition-colors">
+            + Add skill Python
+          </button>
+          <button onclick="setAiPrompt('Add a new project Mini OS in C using SDL2 for process scheduling visualization')" class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-white border border-brand-border hover:border-brand-green text-slate-700 transition-colors">
+            + Add Mini OS project
+          </button>
+          <button onclick="setAiPrompt('Add certification Coursera Python for Everybody 2026')" class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-white border border-brand-border hover:border-brand-green text-slate-700 transition-colors">
+            + Add Coursera cert
+          </button>
+          <button onclick="setAiPrompt('Update my tagline to Full-Stack Developer & AI Enthusiast | MCA Candidate')" class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-white border border-brand-border hover:border-brand-green text-slate-700 transition-colors">
+            Edit tagline
+          </button>
+        </div>
+      </div>
+
+      <!-- Prompt Input -->
+      <div class="space-y-2">
+        <label for="ai-prompt-input" class="block text-xs font-bold text-brand-dark">Describe the update to your CV</label>
+        <textarea
+          id="ai-prompt-input"
+          rows="3"
+          placeholder="e.g., Add Docker to Backend & APIs, or add my new hackathon achievement..."
+          class="w-full rounded-lg border border-brand-border bg-white p-3 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-emerald/40 focus:border-brand-green resize-none"
+        ></textarea>
+        <button id="ai-submit-btn" onclick="handleAiRequest()" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-brand-green hover:bg-brand-greenHover text-white text-xs font-bold uppercase tracking-wider transition-colors disabled:opacity-60">
+          <span id="ai-submit-label">Generate Preview Diff</span>
+        </button>
+      </div>
+
+      <!-- AI Preview Diff Area -->
+      <div id="ai-preview-box" class="hidden editorial-card p-4 space-y-3 border-l-4 border-l-brand-green">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-brand-green">AI Proposed Changes</span>
+          <span class="text-[10px] font-mono bg-brand-canvas px-1.5 py-0.5 rounded border border-brand-border text-slate-600">Preview Diff</span>
+        </div>
+        <p id="ai-explanation" class="text-xs text-slate-700 leading-relaxed"></p>
+        <div class="bg-brand-dark text-emerald-300 font-mono text-[11px] p-3 rounded-md overflow-x-auto max-h-48">
+          <pre id="ai-diff-json" class="m-0 whitespace-pre-wrap break-words"></pre>
+        </div>
+        <div class="flex items-center gap-2 pt-1">
+          <button onclick="applyPendingAiPatch()" class="flex-1 px-3 py-2 rounded-md bg-brand-green hover:bg-brand-greenHover text-white text-xs font-bold uppercase tracking-wider transition-colors">
+            Apply Update
+          </button>
+          <button onclick="discardPendingAiPatch()" class="px-3 py-2 rounded-md bg-white hover:bg-slate-100 text-slate-700 border border-brand-border text-xs font-bold uppercase tracking-wider transition-colors">
+            Discard
+          </button>
+        </div>
+      </div>
+
+      <!-- Error Box -->
+      <div id="ai-error-box" class="hidden bg-red-50 border border-red-200 text-red-700 text-xs rounded-lg p-3 leading-relaxed"></div>
+
+      <!-- Change History Log -->
+      <div class="space-y-2 pt-2 border-t border-brand-border">
+        <div class="flex items-center justify-between">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Change History</div>
+          <button onclick="undoLastChange()" class="text-[11px] font-semibold text-brand-green hover:underline">Undo Last</button>
+        </div>
+        <div id="change-history-list" class="space-y-1.5 max-h-40 overflow-y-auto text-xs text-slate-600">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- TECH BLUEPRINT MODAL -->
+  <div id="blueprint-modal" class="modal-backdrop no-print fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-[2px] opacity-0 pointer-events-none flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-2xl rounded-xl border border-brand-border shadow-2xl overflow-hidden max-h-[88vh] flex flex-col">
+      <div class="bg-brand-dark text-white px-6 py-4 border-b-[3px] border-brand-green flex items-center justify-between">
+        <div>
+          <h2 class="font-display font-bold text-lg">Tech Blueprint — How This Living CV Works</h2>
+          <p class="text-xs text-slate-300 mt-0.5">Learning guide &amp; architectural reference for Ansh Raj Krishna</p>
+        </div>
+        <button onclick="closeBlueprintModal()" class="p-1.5 rounded hover:bg-brand-charcoal text-slate-300 hover:text-white">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <div class="p-6 overflow-y-auto space-y-5 text-sm text-slate-700 leading-relaxed">
+        <div>
+          <h3 class="font-display font-bold text-brand-dark text-xs uppercase tracking-wider text-brand-green mb-1.5">1. Languages &amp; Tools Used</h3>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="px-2.5 py-1 rounded bg-brand-canvas border border-brand-border text-xs font-semibold">HTML5</span>
+            <span class="px-2.5 py-1 rounded bg-brand-canvas border border-brand-border text-xs font-semibold">CSS3 &amp; Tailwind CDN</span>
+            <span class="px-2.5 py-1 rounded bg-brand-canvas border border-brand-border text-xs font-semibold">Vanilla JavaScript (ES6+)</span>
+            <span class="px-2.5 py-1 rounded bg-brand-canvas border border-brand-border text-xs font-semibold">Gemini API (gemini-3-flash-preview)</span>
+            <span class="px-2.5 py-1 rounded bg-brand-canvas border border-brand-border text-xs font-semibold">localStorage API</span>
+            <span class="px-2.5 py-1 rounded bg-brand-canvas border border-brand-border text-xs font-semibold">@media print CSS</span>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="font-display font-bold text-brand-dark text-xs uppercase tracking-wider text-brand-green mb-1.5">2. AI Integration Flow (Step-by-Step)</h3>
+          <ol class="list-decimal pl-5 space-y-1 text-xs sm:text-sm">
+            <li><strong>User Prompt:</strong> You enter a natural-language instruction inside the AI Assistant drawer.</li>
+            <li><strong>Gemini API Request:</strong> JavaScript sends your current CV JSON state + your instruction to the <code>generateContent</code> endpoint with a strict <code>responseSchema</code>.</li>
+            <li><strong>Structured JSON Patch:</strong> Gemini returns an <code>explanation</code> and an array of typed <code>actions</code> (<code>add_skill</code>, <code>add_project</code>, <code>add_certification</code>, <code>update_profile</code>).</li>
+            <li><strong>Human-in-the-Loop Preview:</strong> You inspect the exact JSON diff before clicking <em>Apply Update</em>.</li>
+            <li><strong>Persistence &amp; Re-Render:</strong> The previous snapshot is saved to the undo stack, the updated state is saved to <code>localStorage</code>, and the DOM re-renders instantaneously.</li>
+          </ol>
+        </div>
+
+        <div>
+          <h3 class="font-display font-bold text-brand-dark text-xs uppercase tracking-wider text-brand-green mb-1.5">3. Core JSON State Schema</h3>
+          <pre class="bg-brand-dark text-emerald-300 font-mono text-[11px] p-4 rounded-lg overflow-x-auto">{
+  "profile": { "name", "firstName", "lastName", "tagline", "bio[]", "location", "email", "phone", "github", "availableFor" },
+  "skills": { "Frontend & Mobile": [], "Backend & APIs": [], "Database & Cloud": [], "Languages & Tools": [] },
+  "projects": [ { "id", "shortLabel", "title", "badge", "summary", "tags[]", "tabs[]" } ],
+  "experience": [ { "period", "role", "org", "meta", "summary", "bullets[]" } ],
+  "education": [ { "period", "degree", "school", "badge", "description" } ],
+  "certifications": [ { "title", "issuer", "year" } ],
+  "extracurriculars": [ { "title", "description", "tags[]" } ]
+}</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script>
-    // Set copyright year
-    document.getElementById('year').textContent = new Date().getFullYear();
+    /* =========================================================================
+       1. DEFAULT VERIFIED CV STATE (Single Source of Truth)
+       All sections on the page are rendered dynamically from this JSON object.
+       ========================================================================= */
+    const STORAGE_KEY = 'ansh_living_cv_state_v1';
+    const HISTORY_KEY = 'ansh_living_cv_history_v1';
 
-    // Active nav link highlight
-    const navLinks = document.querySelectorAll('.nav-link');
-    navLinks.forEach(link => {
-      link.addEventListener('click', () => {
-        navLinks.forEach(l => l.classList.remove('active'));
-        link.classList.add('active');
+    const DEFAULT_CV_STATE = {
+      profile: {
+        name: 'Ansh Raj Krishna',
+        firstName: 'Ansh',
+        lastName: 'Raj Krishna',
+        tagline: 'Full-Stack Web Developer (MERN) • MCA Candidate at Christ University, Delhi NCR',
+        shortRole: 'Full-Stack Developer & MCA Candidate',
+        availableFor: 'Full-Stack Development, React & Node.js, Web Engineering',
+        location: 'Ghaziabad, UP, India',
+        email: 'krishnaanshraj@gmail.com',
+        phone: '+91 9775948180',
+        github: 'ansh-redeem-it',
+        bio: [
+          'I am a Computer Applications graduate (BCA, 8.21 CGPA) and current MCA candidate at Christ University, Delhi NCR, focused on building responsive, maintainable full-stack web applications using the MERN stack.',
+          'I also bring practical institutional experience from my Government of India–certified Graduate Apprenticeship at Canara Bank (2025–2026), strengthening my discipline in operational workflows, documentation integrity, and customer service.'
+        ]
+      },
+      skills: {
+        'Frontend & Mobile': ['HTML', 'CSS', 'JavaScript', 'React', 'Recharts', 'Flutter', 'Dart'],
+        'Backend & APIs': ['Node.js', 'Express.js', 'REST APIs', 'JSON', 'JWT', 'bcrypt'],
+        'Database & Cloud': ['MongoDB', 'SQL', 'Firebase'],
+        'Languages & Tools': ['C', 'Git', 'Android Studio']
+      },
+      projects: [
+        {
+          id: 'neevx',
+          shortLabel: '01. NeevX (MCA)',
+          title: 'NeevX: All-in-One College Portal',
+          badge: 'MCA Full-Stack Project • MERN Stack',
+          summary: 'NeevX is an all-in-one college portal built to unify student notices, academic resources, and campus workflows inside one clean, responsive web application.',
+          tags: ['HTML', 'CSS', 'JavaScript', 'React', 'Node.js', 'Express.js', 'MongoDB', 'JSON', 'JWT', 'bcrypt', 'Recharts'],
+          tabs: [
+            {
+              id: 'overview',
+              label: 'Overview',
+              heading: 'Centralized College Portal (MERN Stack)',
+              body: 'Brings student notices, academic resources, and campus workflows together in a single full-stack web application built with React, Node.js, Express.js, and MongoDB.',
+              highlights: [
+                'Unified interface for notices and academic resources.',
+                'Responsive layout across desktop, tablet, and mobile devices.',
+                'Protected routes backed by JWT and bcrypt authentication.'
+              ]
+            },
+            {
+              id: 'frontend',
+              label: 'Frontend & Recharts',
+              heading: 'Responsive UI with React & Recharts',
+              body: 'Built with semantic HTML, CSS, JavaScript, and React functional components for fast client-side navigation. Integrated Recharts wherever structured data visualizations and summary charts are required.',
+              highlights: ['Component-driven UI architecture', 'Interactive charts with Recharts', 'Mobile-first responsive layout']
+            },
+            {
+              id: 'backend',
+              label: 'Backend & APIs',
+              heading: 'Node.js & Express.js REST APIs',
+              body: 'Modular Express.js routes, controllers, and middleware handle business logic and exchange clean JSON payloads between the React frontend and MongoDB. Endpoints validated using Postman.',
+              highlights: ['RESTful JSON API exchange', 'Express middleware & routing', 'Postman API testing']
+            },
+            {
+              id: 'auth',
+              label: 'Auth & Security',
+              heading: 'JWT & bcrypt Authentication',
+              body: 'User credentials are salted and hashed with bcrypt before database storage, while protected API routes enforce stateless session verification using signed JSON Web Tokens (JWT).',
+              highlights: ['Password hashing via bcrypt', 'Stateless JWT session verification', 'Protected route guards']
+            }
+          ]
+        },
+        {
+          id: 'ubgb',
+          shortLabel: '02. UBGB EWC (BCA)',
+          title: 'UBGB EWC: Employee Welfare Council',
+          badge: 'BCA Capstone (2021–24) • Patna Science College, Patna University',
+          summary: 'UBGB EWC (Uttar Bihar Gramin Bank Employee Welfare Council) is an integrated digital platform designed to streamline operational efficiency, employee management, and internal communication within the bank.',
+          tags: ['Android', 'Dart', 'Flutter', 'Firebase', 'Android Studio'],
+          tabs: [
+            {
+              id: 'objectives',
+              label: 'Objectives',
+              heading: 'Purpose & Primary Objectives',
+              body: 'Digitalizes employee records, administrative hierarchies, circulars, banking acts repository, regional office navigation (GIS), and a help desk / complaint inbox.',
+              highlights: [
+                'Digitalize Employee Management & Higher Officials directory.',
+                'Centralized Circulars, Notices & Acts Repository.',
+                'Easy regional office navigation & Help Desk / Inbox.'
+              ]
+            },
+            {
+              id: 'modules',
+              label: 'Key Modules',
+              heading: 'Documented Modules (1–8 + 13)',
+              body: 'Structured into modular banking ERP/HRMS domains covering employee management, bank profile, administration, roadmap (GIS), circulars, acts, navigation, internal communication, and data encryption.',
+              highlights: [
+                'Module 01–04: Employee Management, Bank Info, Administration, Roadmap (GIS).',
+                'Module 05–08: Circulars & Notices, Acts & Regulations, Navigation, Communication.',
+                'Module 13: Security Module (Data Encryption).'
+              ]
+            },
+            {
+              id: 'lifecycle',
+              label: '9-Stage Lifecycle',
+              heading: 'End-to-End Engineering Lifecycle',
+              body: 'Followed a complete 9-stage software development process from requirement gathering to Firebase monitoring.',
+              highlights: [
+                '01. Planning & SRS  •  02. UI/UX & System Design  •  03. Flutter/Firebase Setup.',
+                '04. Flutter Frontend  •  05. Firebase Backend  •  06. Core Feature Implementation.',
+                '07. Unit/Integration/UI/UAT Testing  •  08. Deployment & CI/CD  •  09. Maintenance & Analytics.'
+              ]
+            }
+          ]
+        }
+      ],
+      experience: [
+        {
+          period: '2025 – 2026',
+          role: 'Graduate Apprentice',
+          org: 'Canara Bank',
+          meta: 'NATS, Govt. of India • Apprentices Act, 1961',
+          summary: 'Engaged under the National Apprenticeship Training Scheme (NATS), Government of India, supporting daily branch-level banking operations and compliance.',
+          bullets: [
+            'Supported branch-level banking operations and core financial service workflows.',
+            'Assisted with customer service workflows and digital banking guidance.',
+            'Maintained documentation accuracy, KYC verification integrity, and institutional confidentiality.'
+          ]
+        }
+      ],
+      education: [
+        {
+          period: '2026 – Present',
+          degree: 'Master of Computer Applications (MCA)',
+          school: 'Christ University, Delhi NCR',
+          badge: 'Postgraduate',
+          description: 'Focus on full-stack web engineering, database systems, software architecture, and scalable application development.'
+        },
+        {
+          period: '2021 – 2024',
+          degree: 'Bachelor of Computer Applications (BCA)',
+          school: 'Patna Science College, Patna University',
+          badge: 'CGPA: 8.21',
+          description: 'Graduated with 8.21 CGPA, building strong core foundations in C programming, SQL, relational databases, and software development fundamentals.'
+        }
+      ],
+      certifications: [],
+      extracurriculars: [
+        {
+          title: 'Basketball — Pedagogy League',
+          description: 'Active competitive basketball participant in the Pedagogy League—strengthening teamwork, on-court strategy, communication, and discipline under pressure.',
+          tags: ['Teamwork', 'Strategy', 'Discipline']
+        }
+      ]
+    };
+
+    /* =========================================================================
+       2. STATE MANAGEMENT & LOCALSTORAGE PERSISTENCE
+       ========================================================================= */
+    let cvState = loadState();
+    let historyStack = loadHistory(); // Array of { timestamp, description, snapshot }
+    let activeProjectId = cvState.projects[0]?.id || null;
+    let activeTabMap = {}; // Maps projectId -> active tabId
+    let pendingAiPatch = null; // Stores AI patch waiting for user confirmation
+
+    function deepClone(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.profile && parsed.skills && Array.isArray(parsed.projects)) {
+            return parsed;
+          }
+        }
+      } catch (e) {
+        // Fallback to default state if corrupted
+      }
+      return deepClone(DEFAULT_CV_STATE);
+    }
+
+    function loadHistory() {
+      try {
+        const raw = localStorage.getItem(HISTORY_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(cvState));
+        localStorage.setItem(HISTORY_KEY, JSON.stringify(historyStack.slice(-20)));
+      } catch (e) {
+        showToast('Could not save to localStorage (storage full or disabled).');
+      }
+    }
+
+    function pushHistory(description) {
+      historyStack.push({
+        timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        description,
+        snapshot: deepClone(cvState)
       });
-    });
+    }
 
-    // Copy to Clipboard (iframe-safe using execCommand)
+    function undoLastChange() {
+      if (historyStack.length === 0) {
+        showToast('Nothing to undo yet.');
+        return;
+      }
+      const last = historyStack.pop();
+      cvState = deepClone(last.snapshot);
+      if (!cvState.projects.find(p => p.id === activeProjectId)) {
+        activeProjectId = cvState.projects[0]?.id || null;
+      }
+      saveState();
+      renderAll();
+      showToast(`Reverted: "${last.description}"`);
+    }
+
+    function resetToDefault() {
+      pushHistory('Reset to default verified CV');
+      cvState = deepClone(DEFAULT_CV_STATE);
+      activeProjectId = cvState.projects[0]?.id || null;
+      activeTabMap = {};
+      saveState();
+      renderAll();
+      showToast('CV reset to verified default state.');
+    }
+
+    function exportStateJson() {
+      const blob = new Blob([JSON.stringify(cvState, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'ansh-raj-krishna-cv-state.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Exported CV JSON state.');
+    }
+
+    function importStateJson(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!parsed.profile || !parsed.skills || !Array.isArray(parsed.projects)) {
+            throw new Error('Invalid CV JSON structure.');
+          }
+          pushHistory(`Imported JSON: ${file.name}`);
+          cvState = parsed;
+          activeProjectId = cvState.projects[0]?.id || null;
+          saveState();
+          renderAll();
+          showToast('Imported CV JSON successfully!');
+        } catch (err) {
+          showToast('Failed to import JSON: invalid format.');
+        } finally {
+          event.target.value = '';
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    /* =========================================================================
+       3. DOM RENDERING FUNCTIONS
+       ========================================================================= */
+    function escapeHtml(str) {
+      if (str == null) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderProfile() {
+      const p = cvState.profile;
+      document.getElementById('nav-first-name').textContent = p.firstName || p.name.split(' ')[0];
+      document.getElementById('nav-last-name').textContent = p.lastName || p.name.split(' ').slice(1).join(' ');
+      document.getElementById('nav-subtitle').textContent = p.shortRole || p.tagline;
+      document.getElementById('hero-greeting').textContent = `I'm ${p.name}.`;
+      document.getElementById('hero-tagline').textContent = p.tagline;
+
+      const bioEl = document.getElementById('hero-bio');
+      bioEl.innerHTML = (p.bio || []).map(para => `<p>${escapeHtml(para)}</p>`).join('');
+
+      document.getElementById('meta-available').textContent = p.availableFor;
+      document.getElementById('meta-location').textContent = p.location;
+      const ghLink = document.getElementById('meta-github-link');
+      ghLink.href = `https://github.com/${encodeURIComponent(p.github)}`;
+      ghLink.textContent = `github.com/${p.github}`;
+      document.getElementById('meta-phone').textContent = p.phone;
+      document.getElementById('meta-email').textContent = p.email;
+      document.getElementById('footer-email').textContent = p.email;
+      document.getElementById('footer-phone').textContent = p.phone;
+
+      // Print-only header
+      document.getElementById('print-name').textContent = p.name;
+      document.getElementById('print-tagline').textContent = p.tagline;
+      document.getElementById('print-contact').textContent = `${p.location}  |  ${p.phone}  |  ${p.email}  |  github.com/${p.github}`;
+
+      // Highlights Row
+      const exp0 = cvState.experience[0];
+      document.getElementById('hl-exp-title').textContent = exp0 ? `${exp0.org} ${exp0.role}` : 'Experience';
+      document.getElementById('hl-exp-meta').textContent = exp0 ? `${exp0.period} • ${exp0.meta.split('•')[0].trim()}` : '';
+      document.getElementById('hl-exp-desc').textContent = exp0 ? exp0.summary : '';
+
+      document.getElementById('hl-proj-title').textContent = `${cvState.projects.length} Featured Projects`;
+      document.getElementById('hl-proj-meta').textContent = cvState.projects.map(pr => pr.title.split(':')[0]).join(' • ');
+      document.getElementById('hl-proj-desc').textContent = 'Interactive project showcase dynamically updated via AI Assistant & JSON state.';
+
+      const edu0 = cvState.education[0];
+      const edu1 = cvState.education[1];
+      document.getElementById('hl-edu-title').textContent = edu1 ? `${edu1.badge} • MCA` : (edu0?.degree || 'Education');
+      document.getElementById('hl-edu-meta').textContent = [edu1?.school?.split(',')[0], edu0?.school?.split(',')[0]].filter(Boolean).join(' • ');
+      document.getElementById('hl-edu-desc').textContent = cvState.extracurriculars[0]?.title || 'Strong CS foundations & teamwork.';
+    }
+
+    function renderProjects() {
+      const switcher = document.getElementById('project-switcher-bar');
+      const container = document.getElementById('projects-container');
+      const heading = document.getElementById('active-project-heading');
+
+      if (!cvState.projects.length) {
+        switcher.innerHTML = '';
+        container.innerHTML = `<div class="editorial-card p-6 text-sm text-slate-500">No projects yet. Use the AI Assistant to add one!</div>`;
+        return;
+      }
+
+      if (!cvState.projects.find(p => p.id === activeProjectId)) {
+        activeProjectId = cvState.projects[0].id;
+      }
+
+      const activeProj = cvState.projects.find(p => p.id === activeProjectId);
+      heading.textContent = activeProj.title;
+
+      switcher.innerHTML = cvState.projects.map((p, idx) => `
+        <button type="button" onclick="selectProject('${escapeHtml(p.id)}')" class="project-switch-btn ${p.id === activeProjectId ? 'active' : ''} px-4 py-2 rounded-md text-xs font-bold uppercase tracking-wider border border-brand-border bg-white text-slate-700 hover:border-brand-dark transition-colors">
+          ${escapeHtml(p.shortLabel || `0${idx + 1}. ${p.title.split(':')[0]}`)}
+        </button>
+      `).join('');
+
+      container.innerHTML = cvState.projects.map(p => {
+        const tabs = p.tabs && p.tabs.length ? p.tabs : [{ id: 'overview', label: 'Overview', heading: p.title, body: p.summary, highlights: [] }];
+        const currentTabId = activeTabMap[p.id] && tabs.find(t => t.id === activeTabMap[p.id]) ? activeTabMap[p.id] : tabs[0].id;
+        const currentTab = tabs.find(t => t.id === currentTabId) || tabs[0];
+
+        return `
+          <div class="project-pane ${p.id === activeProjectId ? '' : 'hidden'} editorial-card overflow-hidden">
+            <div class="p-6 sm:p-8 border-b border-brand-border">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <span class="text-xs font-semibold uppercase tracking-wider text-brand-green bg-brand-greenLight border border-brand-green/20 px-3 py-1 rounded-full">
+                  ${escapeHtml(p.badge || 'Project')}
+                </span>
+              </div>
+              <h3 class="font-display text-lg font-bold text-brand-dark hidden print:block mb-1">${escapeHtml(p.title)}</h3>
+              <p class="text-sm sm:text-[15px] text-slate-700 leading-relaxed">${escapeHtml(p.summary)}</p>
+
+              <div class="mt-4 flex flex-wrap gap-1.5">
+                ${(p.tags || []).map(tag => `<span class="px-2.5 py-1 rounded-md text-xs font-medium bg-brand-greenLight text-brand-green border border-brand-green/20">${escapeHtml(tag)}</span>`).join('')}
+              </div>
+
+              ${tabs.length > 1 ? `
+                <div class="mt-6 flex flex-wrap gap-2 no-print">
+                  ${tabs.map(t => `
+                    <button type="button" onclick="selectProjectTab('${escapeHtml(p.id)}', '${escapeHtml(t.id)}')" class="tab-btn ${t.id === currentTabId ? 'active' : ''} px-4 py-2 rounded-md text-xs font-semibold uppercase tracking-wider border border-brand-border bg-white text-slate-700 hover:border-brand-green transition-colors">
+                      ${escapeHtml(t.label)}
+                    </button>
+                  `).join('')}
+                </div>
+              ` : ''}
+            </div>
+
+            <div class="p-6 sm:p-8 bg-[#faf9f5] safe-child hide-on-print">
+              <div class="text-xs font-bold uppercase tracking-wider text-brand-green mb-1">${escapeHtml(currentTab.label)}</div>
+              <h4 class="font-display text-xl font-bold text-brand-dark mb-2">${escapeHtml(currentTab.heading)}</h4>
+              <p class="text-sm text-slate-700 leading-relaxed">${escapeHtml(currentTab.body)}</p>
+              ${currentTab.highlights && currentTab.highlights.length ? `
+                <ul class="list-disc pl-5 mt-3 space-y-1 text-sm text-slate-700">
+                  ${currentTab.highlights.map(h => `<li>${escapeHtml(h)}</li>`).join('')}
+                </ul>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectProject(id) {
+      activeProjectId = id;
+      renderProjects();
+    }
+
+    function selectProjectTab(projectId, tabId) {
+      activeTabMap[projectId] = tabId;
+      renderProjects();
+    }
+
+    function renderSkills() {
+      const grid = document.getElementById('skills-grid');
+      const entries = Object.entries(cvState.skills);
+      grid.innerHTML = entries.map(([category, items]) => `
+        <div class="editorial-card p-6 safe-child">
+          <h3 class="text-xs font-bold uppercase tracking-widest text-brand-green border-b border-brand-border pb-2.5 mb-4">
+            ${escapeHtml(category)}
+          </h3>
+          <div class="flex flex-wrap gap-2">
+            ${items.map(skill => `<span class="px-3 py-1.5 rounded-md text-xs font-semibold bg-brand-canvas border border-brand-border text-slate-800">${escapeHtml(skill)}</span>`).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderExperienceAndEducation() {
+      const expList = document.getElementById('experience-list');
+      expList.innerHTML = cvState.experience.map(item => `
+        <div class="editorial-card p-6 sm:p-7 flex flex-col md:flex-row gap-5 md:gap-8 items-start">
+          <div class="md:w-56 shrink-0 safe-child space-y-1.5">
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-brand-greenLight text-brand-green border border-brand-green/20">
+              ${escapeHtml(item.period)}
+            </span>
+            <div class="text-xs font-semibold text-slate-500">${escapeHtml(item.meta || '')}</div>
+          </div>
+          <div class="flex-1 safe-child">
+            <h4 class="font-display text-lg font-bold text-brand-dark">${escapeHtml(item.role)} — ${escapeHtml(item.org)}</h4>
+            <p class="text-sm text-slate-700 leading-relaxed mt-2">${escapeHtml(item.summary || '')}</p>
+            ${item.bullets && item.bullets.length ? `
+              <ul class="list-disc pl-5 mt-3 space-y-1.5 text-sm text-slate-700 leading-relaxed">
+                ${item.bullets.map(b => `<li>${escapeHtml(b)}</li>`).join('')}
+              </ul>
+            ` : ''}
+          </div>
+        </div>
+      `).join('');
+
+      const eduList = document.getElementById('education-list');
+      eduList.innerHTML = cvState.education.map(item => `
+        <div class="editorial-card p-6 sm:p-7 flex flex-col md:flex-row gap-5 md:gap-8 items-start">
+          <div class="md:w-56 shrink-0 safe-child space-y-1.5">
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-700 border border-slate-200">
+              ${escapeHtml(item.period)}
+            </span>
+            ${item.badge ? `<div><span class="inline-block px-2.5 py-0.5 rounded-md text-xs font-bold bg-brand-greenLight text-brand-green border border-brand-green/20">${escapeHtml(item.badge)}</span></div>` : ''}
+          </div>
+          <div class="flex-1 safe-child">
+            <h4 class="font-display text-lg font-bold text-brand-dark">${escapeHtml(item.degree)}</h4>
+            <div class="text-sm font-semibold text-brand-green mt-0.5">${escapeHtml(item.school)}</div>
+            <p class="text-sm text-slate-700 leading-relaxed mt-2">${escapeHtml(item.description || '')}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderCertifications() {
+      const container = document.getElementById('certifications-list');
+      if (!cvState.certifications || cvState.certifications.length === 0) {
+        container.innerHTML = `
+          <div class="editorial-card p-5 md:col-span-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#faf9f5]">
+            <p class="text-sm text-slate-600">No certifications added yet. Use the <strong>AI Assistant</strong> to add courses, certificates, or hackathon awards anytime.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = cvState.certifications.map(cert => `
+        <div class="editorial-card p-5 flex items-start justify-between gap-4 safe-child">
+          <div>
+            <h4 class="font-display font-bold text-brand-dark text-sm sm:text-base">${escapeHtml(cert.title)}</h4>
+            <p class="text-xs text-slate-600 mt-1">${escapeHtml(cert.issuer || 'Verified Credential')}</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-brand-greenLight text-brand-green border border-brand-green/20 shrink-0">
+            ${escapeHtml(cert.year || '')}
+          </span>
+        </div>
+      `).join('');
+    }
+
+    function renderExtracurriculars() {
+      const container = document.getElementById('extracurriculars-list');
+      container.innerHTML = (cvState.extracurriculars || []).map(item => `
+        <div class="editorial-card p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div class="flex-1 safe-child space-y-1.5">
+            <div class="text-xs font-bold uppercase tracking-widest text-brand-green">Extracurriculars</div>
+            <h2 class="font-display text-xl sm:text-2xl font-bold text-brand-dark">${escapeHtml(item.title)}</h2>
+            <p class="text-sm text-slate-700 leading-relaxed max-w-3xl">${escapeHtml(item.description)}</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            ${(item.tags || []).map(tag => `<span class="px-3.5 py-1.5 rounded-md text-xs font-bold uppercase tracking-wider bg-brand-canvas border border-brand-border text-slate-700">${escapeHtml(tag)}</span>`).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderHistory() {
+      const list = document.getElementById('change-history-list');
+      if (!historyStack.length) {
+        list.innerHTML = `<p class="text-slate-400 italic">No edits recorded yet.</p>`;
+        return;
+      }
+      list.innerHTML = [...historyStack].reverse().map(entry => `
+        <div class="bg-white border border-brand-border rounded px-2.5 py-1.5 flex items-center justify-between gap-2">
+          <span class="safe-child text-slate-700">${escapeHtml(entry.description)}</span>
+          <span class="text-[10px] font-mono text-slate-400 shrink-0">${escapeHtml(entry.timestamp)}</span>
+        </div>
+      `).join('');
+    }
+
+    function renderAll() {
+      renderProfile();
+      renderProjects();
+      renderSkills();
+      renderExperienceAndEducation();
+      renderCertifications();
+      renderExtracurriculars();
+      renderHistory();
+    }
+
+    /* =========================================================================
+       4. GEMINI API INTEGRATION (Structured JSON Patch Generation)
+       ========================================================================= */
+    const apiKey = ''; // Provided automatically at runtime
+    const GEMINI_API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+    async function callGeminiWithBackoff(payload, retries = 3) {
+      let delay = 1000;
+      for (let i = 0; i <= retries; i++) {
+        const response = await fetch(GEMINI_API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (response.ok) return response.json();
+        if (response.status === 429 && i < retries) {
+          await new Promise(r => setTimeout(r, delay));
+          delay *= 2;
+          continue;
+        }
+        throw new Error(`API returned status ${response.status}`);
+      }
+    }
+
+    async function handleAiRequest() {
+      const input = document.getElementById('ai-prompt-input');
+      const promptText = input.value.trim();
+      const errBox = document.getElementById('ai-error-box');
+      const previewBox = document.getElementById('ai-preview-box');
+      const btn = document.getElementById('ai-submit-btn');
+      const btnLabel = document.getElementById('ai-submit-label');
+
+      errBox.classList.add('hidden');
+      if (!promptText) {
+        errBox.textContent = 'Please enter a CV update instruction first.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      btn.disabled = true;
+      btnLabel.textContent = 'Thinking with Gemini...';
+
+      const systemPrompt = `You are an AI Resume Assistant for Ansh Raj Krishna's Living CV web app.
+Analyze the user's update instruction and return ONLY a valid JSON object matching the responseSchema.
+Use these action types:
+- "add_skill": requires category (one of "Frontend & Mobile", "Backend & APIs", "Database & Cloud", "Languages & Tools") and value (skill name).
+- "add_project": requires project object with id, shortLabel, title, badge, summary, tags (array of strings).
+- "add_certification": requires certification object with title, issuer, year.
+- "update_profile": requires field ("tagline", "shortRole", "location", "availableFor", or "bio_append") and value (string).
+- "add_experience": requires experience object with period, role, org, meta, summary, bullets (array of strings).
+Keep claims accurate, concise, and professional.`;
+
+      const payload = {
+        contents: [{
+          parts: [{
+            text: `Current CV JSON:\n${JSON.stringify(cvState)}\n\nUser instruction:\n${promptText}`
+          }]
+        }],
+        systemInstruction: { parts: [{ text: systemPrompt }] },
+        generationConfig: {
+          responseMimeType: 'application/json',
+          responseSchema: {
+            type: 'OBJECT',
+            properties: {
+              explanation: { type: 'STRING' },
+              actions: {
+                type: 'ARRAY',
+                items: {
+                  type: 'OBJECT',
+                  properties: {
+                    type: { type: 'STRING' },
+                    category: { type: 'STRING' },
+                    field: { type: 'STRING' },
+                    value: { type: 'STRING' },
+                    project: {
+                      type: 'OBJECT',
+                      properties: {
+                        id: { type: 'STRING' },
+                        shortLabel: { type: 'STRING' },
+                        title: { type: 'STRING' },
+                        badge: { type: 'STRING' },
+                        summary: { type: 'STRING' },
+                        tags: { type: 'ARRAY', items: { type: 'STRING' } }
+                      }
+                    },
+                    certification: {
+                      type: 'OBJECT',
+                      properties: {
+                        title: { type: 'STRING' },
+                        issuer: { type: 'STRING' },
+                        year: { type: 'STRING' }
+                      }
+                    },
+                    experience: {
+                      type: 'OBJECT',
+                      properties: {
+                        period: { type: 'STRING' },
+                        role: { type: 'STRING' },
+                        org: { type: 'STRING' },
+                        meta: { type: 'STRING' },
+                        summary: { type: 'STRING' },
+                        bullets: { type: 'ARRAY', items: { type: 'STRING' } }
+                      }
+                    }
+                  },
+                  required: ['type']
+                }
+              }
+            },
+            required: ['explanation', 'actions']
+          }
+        }
+      };
+
+      try {
+        const result = await callGeminiWithBackoff(payload);
+        const text = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (!text) throw new Error('Empty response from Gemini API.');
+        const parsed = JSON.parse(text);
+
+        pendingAiPatch = parsed;
+        document.getElementById('ai-explanation').textContent = parsed.explanation || 'Proposed update ready.';
+        document.getElementById('ai-diff-json').textContent = JSON.stringify(parsed.actions, null, 2);
+        previewBox.classList.remove('hidden');
+      } catch (err) {
+        errBox.textContent = `Could not process AI request: ${err.message}. Try again or edit via Export/Import JSON.`;
+        errBox.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btnLabel.textContent = 'Generate Preview Diff';
+      }
+    }
+
+    function applyPendingAiPatch() {
+      if (!pendingAiPatch || !Array.isArray(pendingAiPatch.actions)) return;
+      pushHistory(pendingAiPatch.explanation || 'AI Resume Update');
+
+      pendingAiPatch.actions.forEach(action => {
+        if (action.type === 'add_skill' && action.value) {
+          const cat = cvState.skills[action.category] ? action.category : 'Languages & Tools';
+          if (!cvState.skills[cat].includes(action.value)) {
+            cvState.skills[cat].push(action.value);
+          }
+        } else if (action.type === 'add_project' && action.project && action.project.title) {
+          const p = action.project;
+          const newId = p.id || `proj-${Date.now()}`;
+          cvState.projects.push({
+            id: newId,
+            shortLabel: p.shortLabel || `0${cvState.projects.length + 1}. ${p.title.split(':')[0]}`,
+            title: p.title,
+            badge: p.badge || 'Added via AI Assistant',
+            summary: p.summary || '',
+            tags: p.tags || [],
+            tabs: [{
+              id: 'overview',
+              label: 'Overview',
+              heading: p.title,
+              body: p.summary || '',
+              highlights: []
+            }]
+          });
+          activeProjectId = newId;
+        } else if (action.type === 'add_certification' && action.certification && action.certification.title) {
+          cvState.certifications.push({
+            title: action.certification.title,
+            issuer: action.certification.issuer || 'Certified',
+            year: action.certification.year || new Date().getFullYear().toString()
+          });
+        } else if (action.type === 'update_profile' && action.field && action.value) {
+          if (action.field === 'bio_append') {
+            cvState.profile.bio.push(action.value);
+          } else if (action.field in cvState.profile) {
+            cvState.profile[action.field] = action.value;
+          }
+        } else if (action.type === 'add_experience' && action.experience && action.experience.role) {
+          cvState.experience.unshift({
+            period: action.experience.period || 'Present',
+            role: action.experience.role,
+            org: action.experience.org || '',
+            meta: action.experience.meta || '',
+            summary: action.experience.summary || '',
+            bullets: action.experience.bullets || []
+          });
+        }
+      });
+
+      saveState();
+      renderAll();
+      discardPendingAiPatch();
+      document.getElementById('ai-prompt-input').value = '';
+      showToast('AI update applied to your Living CV!');
+    }
+
+    function discardPendingAiPatch() {
+      pendingAiPatch = null;
+      document.getElementById('ai-preview-box').classList.add('hidden');
+    }
+
+    /* =========================================================================
+       5. UI HELPERS (Drawer, Modal, Clipboard, Toast)
+       ========================================================================= */
+    function openAiDrawer(prefillText = '') {
+      document.getElementById('ai-drawer').classList.add('open');
+      document.getElementById('ai-drawer-backdrop').classList.add('open');
+      if (prefillText) {
+        document.getElementById('ai-prompt-input').value = prefillText;
+      }
+    }
+
+    function closeAiDrawer() {
+      document.getElementById('ai-drawer').classList.remove('open');
+      document.getElementById('ai-drawer-backdrop').classList.remove('open');
+    }
+
+    function setAiPrompt(text) {
+      document.getElementById('ai-prompt-input').value = text;
+      document.getElementById('ai-prompt-input').focus();
+    }
+
+    function openBlueprintModal() {
+      document.getElementById('blueprint-modal').classList.add('open');
+    }
+
+    function closeBlueprintModal() {
+      document.getElementById('blueprint-modal').classList.remove('open');
+    }
+
     function copyToClipboard(text, label) {
       try {
         const textarea = document.createElement('textarea');
@@ -603,7 +1595,6 @@
       }
     }
 
-    // Toast notification
     function showToast(message) {
       const container = document.getElementById('toast-container');
       const toast = document.createElement('div');
@@ -611,348 +1602,813 @@
       toast.textContent = message;
       container.appendChild(toast);
 
-      requestAnimationFrame(() => {
-        toast.classList.remove('opacity-0', 'translate-y-2');
-      });
-
+      requestAnimationFrame(() => toast.classList.remove('opacity-0', 'translate-y-2'));
       setTimeout(() => {
         toast.classList.add('opacity-0', 'translate-y-2');
         setTimeout(() => toast.remove(), 300);
       }, 2600);
     }
 
-    // Project Switcher
-    const projectSwitchBtns = document.querySelectorAll('.project-switch-btn');
-    const projectPanes = {
-      neevx: document.getElementById('project-neevx'),
-      ubgb: document.getElementById('project-ubgb')
-    };
-    const projectHeadings = {
-      neevx: 'NeevX: All-in-One College Portal',
-      ubgb: 'UBGB EWC: Employee Welfare Council'
-    };
-    const activeProjectHeading = document.getElementById('active-project-heading');
-
-    projectSwitchBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        const key = btn.getAttribute('data-project');
-        if (!projectPanes[key]) return;
-        projectSwitchBtns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        Object.keys(projectPanes).forEach(k => projectPanes[k].classList.toggle('hidden', k !== key));
-        activeProjectHeading.textContent = projectHeadings[key];
+    // Active nav link highlight
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+        link.classList.add('active');
       });
     });
 
-    // Reusable pill helper
-    const pill = (text) => `<span class="px-2.5 py-1 rounded-md text-xs font-medium bg-brand-greenLight text-brand-green border border-brand-green/20">${text}</span>`;
+    // Initialize year & render entire Living CV on load
+    document.getElementById('year').textContent = new Date().getFullYear();
+    renderAll();
 
-    // NeevX Tab Content
-    const neevxContent = {
-      overview: `
-        <div class="space-y-5">
-          <div class="space-y-2">
-            <div class="text-xs font-bold uppercase tracking-wider text-brand-green">Overview</div>
-            <h3 class="font-display text-xl font-bold text-brand-dark">Centralized College Portal (MERN Stack)</h3>
-            <p class="text-sm text-slate-700 leading-relaxed">
-              NeevX brings student notices, academic resources, and campus workflows together in a single full-stack web application built with React, Node.js, Express.js, and MongoDB.
-            </p>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div class="bg-white border border-brand-border rounded-lg p-4 safe-child">
-              <div class="text-xs font-bold uppercase tracking-wider text-brand-green mb-1">Key Goals</div>
-              <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1">
-                <li>Unified interface for notices and academic resources.</li>
-                <li>Responsive layout across desktop, tablet, and mobile devices.</li>
-                <li>Protected routes backed by JWT and bcrypt authentication.</li>
-              </ul>
-            </div>
-            <div class="bg-white border border-brand-border rounded-lg p-4 safe-child">
-              <div class="text-xs font-bold uppercase tracking-wider text-brand-green mb-2">Full Tech Stack</div>
-              <div class="flex flex-wrap gap-1.5">
-                ${['HTML', 'CSS', 'JavaScript', 'React', 'Node.js', 'Express.js', 'MongoDB', 'JSON', 'JWT', 'bcrypt', 'Recharts'].map(pill).join('')}
-              </div>
-            </div>
-          </div>
-        </div>
-      `,
-      frontend: `
-        <div class="space-y-4">
-          <div class="text-xs font-bold uppercase tracking-wider text-brand-green">Layer 01 &mdash; Frontend &amp; Data Visualization</div>
-          <h3 class="font-display text-xl font-bold text-brand-dark">Responsive UI with React &amp; Recharts</h3>
-          <p class="text-sm text-slate-700 leading-relaxed">
-            Built with semantic HTML, CSS, JavaScript, and React functional components for fast client-side navigation. Integrated Recharts wherever structured data visualizations and summary charts are required.
-          </p>
-          <div class="flex flex-wrap gap-1.5">
-            ${['HTML', 'CSS', 'JavaScript', 'React', 'Recharts'].map(pill).join('')}
-          </div>
-        </div>
-      `,
-      backend: `
-        <div class="space-y-4">
-          <div class="text-xs font-bold uppercase tracking-wider text-brand-green">Layer 02 &mdash; Server &amp; APIs</div>
-          <h3 class="font-display text-xl font-bold text-brand-dark">Node.js &amp; Express.js REST APIs</h3>
-          <p class="text-sm text-slate-700 leading-relaxed">
-            Modular Express.js routes, controllers, and middleware handle business logic and exchange clean JSON payloads between the React frontend and MongoDB. Endpoints validated using Postman.
-          </p>
-          <div class="flex flex-wrap gap-1.5">
-            ${['Node.js', 'Express.js', 'REST APIs', 'JSON'].map(pill).join('')}
-          </div>
-        </div>
-      `,
-      auth: `
-        <div class="space-y-4">
-          <div class="text-xs font-bold uppercase tracking-wider text-brand-green">Layer 03 &mdash; Security</div>
-          <h3 class="font-display text-xl font-bold text-brand-dark">JWT &amp; bcrypt Authentication</h3>
-          <p class="text-sm text-slate-700 leading-relaxed">
-            User credentials are salted and hashed with bcrypt before database storage, while protected API routes enforce stateless session verification using signed JSON Web Tokens (JWT).
-          </p>
-          <div class="flex flex-wrap gap-1.5">
-            ${['JWT', 'bcrypt'].map(pill).join('')}
-          </div>
-        </div>
-      `,
-      database: `
-        <div class="space-y-4">
-          <div class="text-xs font-bold uppercase tracking-wider text-brand-green">Layer 04 &mdash; Persistence</div>
-          <h3 class="font-display text-xl font-bold text-brand-dark">MongoDB &amp; JSON Modeling</h3>
-          <p class="text-sm text-slate-700 leading-relaxed">
-            Document collections in MongoDB store student profiles, notices, and resources, aligning natively with JSON payloads passed throughout the MERN stack.
-          </p>
-          <div class="flex flex-wrap gap-1.5">
-            ${['MongoDB', 'JSON'].map(pill).join('')}
-          </div>
-        </div>
-      `
-    };
+    // =========================================================================
+    // RECRUITER CHATBOT BLUEPRINT
+    // -------------------------------------------------------------------------
+    // Architecture & Viva Guide ("Ask about Ansh" — Read-Only Public Q&A):
+    // 1. Strict Separation: Wrapped in an IIFE so it never collides with or
+    //    mutates the owner-only AI Resume Updater, cvState, or @media print.
+    // 2. Live cvState Binding: Every local answer and Gemini system prompt is
+    //    built dynamically from the live `cvState` object merged with the
+    //    VERIFIED_KB supplement (e.g. MCA coursework, Jan 2026 Canara Bank
+    //    end date, Volleyball, UBGB EWC honesty note). Any CV update made via
+    //    the AI Resume Updater immediately reflects in chatbot answers.
+    // 3. Intent Router (Smart Local Engine — Zero API Key Default):
+    //    - Priority guard #1: Sensitive/unverified topics (CTC, salary, notice
+    //      period, unreleased projects, visa, DOB, etc.) politely decline to
+    //      guess and surface Copy Email / Copy Phone actions.
+    //    - Priority guard #2: UBGB EWC contribution honesty check states that
+    //      it was a collaborative final-year academic group project.
+    //    - Priority guard #3: Unclaimed-skill check verifies if a queried tech
+    //      exists in live `cvState` or VERIFIED_KB before claiming it.
+    //    - Scored intent matcher covers: Summary, Skills, NeevX, UBGB EWC,
+    //      Projects, Canara Bank Experience, Education/CGPA, Certifications,
+    //      Sports/Extracurriculars, Contact, Availability, and Fallback.
+    // 4. Dual-Mode AI Fallback Flow:
+    //    - If a Gemini API key is pasted in the header settings gear, it is
+    //      saved ONLY in `sessionStorage` (tab-scoped, never hardcoded).
+    //    - On send: tries Gemini `generateContent` with a 15s AbortController
+    //      timeout and strict grounding systemInstruction. On any failure or
+    //      missing key, seamlessly falls back to the Local Knowledge Engine.
+    // 5. XSS-Safe Formatting: Escapes all HTML before rendering markdown-lite
+    //    (**bold**, `code`, bullets, clickable mailto/tel/GitHub links).
+    // =========================================================================
+    (function initRecruiterChatbot() {
+      const SESSION_KEY_STORAGE = 'ansh_recruiter_gemini_api_key';
+      const GEMINI_CHAT_MODEL = 'gemini-3-flash-preview';
 
-    const neevxTabPanel = document.getElementById('neevx-tab-panel');
-    const neevxTabBtns = document.querySelectorAll('.neevx-tab-btn');
+      // Verified Knowledge Base supplement (extends live cvState with approved facts)
+      const VERIFIED_KB = {
+        canaraPeriod: '2025 – Jan 2026',
+        canaraDetail: 'National Apprenticeship Training Scheme (NATS), Apprentices Act 1961, Govt. of India. Exposure to branch-level banking operations, customer service workflows, documentation accuracy, and regulatory compliance.',
+        mcaCoursework: ['C programming', 'Python', 'Data Structures & Algorithms', 'Operating Systems', 'Software Engineering', 'Research Methodology'],
+        bcaDetail: 'Patna Science College, Patna University (2021–2024), CGPA: 8.21',
+        extraSkills: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'JavaScript', 'HTML5', 'CSS3', 'REST APIs', 'JWT', 'bcrypt', 'Recharts', 'C', 'Python', 'SQL', 'Git/GitHub', 'Git', 'GitHub', 'Postman', 'Flutter/Dart', 'Flutter', 'Dart', 'Firebase', 'VS Code', 'Android Studio', 'Android'],
+        ubgbHonestyNote: 'It was a collaborative final-year academic group project covering employee management, circulars, acts, roadmap/GIS, help desk, and security modules.',
+        sportsSummary: 'Competitive Basketball (Pedagogy League) and Volleyball — demonstrating teamwork, discipline, communication, and composure under pressure.',
+        availability: 'Open to full-stack web development, software engineering, and internship/fresher opportunities.'
+      };
 
-    function renderNeevxTab(key) {
-      neevxTabPanel.innerHTML = neevxContent[key] || '';
-    }
+      const QUICK_PROMPTS = [
+        'Tell me about NeevX',
+        'Canara Bank experience',
+        'Core tech stack',
+        'Education & CGPA',
+        'How to contact Ansh?'
+      ];
 
-    neevxTabBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        neevxTabBtns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        renderNeevxTab(btn.getAttribute('data-neevx-tab'));
+      // Technologies to check explicitly so we never falsely claim unlisted skills
+      const KNOWN_TECH_WATCHLIST = [
+        { pattern: /\b(rust)\b/i, label: 'Rust' },
+        { pattern: /\b(golang|go\s+lang)\b/i, label: 'Go' },
+        { pattern: /\b(java(?!script))\b/i, label: 'Java' },
+        { pattern: /\b(spring\s*boot)\b/i, label: 'Spring Boot' },
+        { pattern: /\b(typescript|\.ts)\b/i, label: 'TypeScript' },
+        { pattern: /\b(next\.?js|nextjs)\b/i, label: 'Next.js' },
+        { pattern: /\b(angular)\b/i, label: 'Angular' },
+        { pattern: /\b(vue\.?js|vuejs)\b/i, label: 'Vue.js' },
+        { pattern: /\b(svelte)\b/i, label: 'Svelte' },
+        { pattern: /\b(graphql)\b/i, label: 'GraphQL' },
+        { pattern: /\b(docker)\b/i, label: 'Docker' },
+        { pattern: /\b(kubernetes|k8s)\b/i, label: 'Kubernetes' },
+        { pattern: /\b(aws|amazon\s+web\s+services)\b/i, label: 'AWS' },
+        { pattern: /\b(azure)\b/i, label: 'Azure' },
+        { pattern: /\b(gcp|google\s+cloud)\b/i, label: 'Google Cloud' },
+        { pattern: /\b(terraform)\b/i, label: 'Terraform' },
+        { pattern: /\b(redis)\b/i, label: 'Redis' },
+        { pattern: /\b(postgres|postgresql)\b/i, label: 'PostgreSQL' },
+        { pattern: /\b(django)\b/i, label: 'Django' },
+        { pattern: /\b(flask)\b/i, label: 'Flask' },
+        { pattern: /\b(fastapi)\b/i, label: 'FastAPI' },
+        { pattern: /\b(php|laravel)\b/i, label: 'PHP/Laravel' },
+        { pattern: /\b(ruby|rails)\b/i, label: 'Ruby on Rails' },
+        { pattern: /\b(kotlin)\b/i, label: 'Kotlin' },
+        { pattern: /\b(swift|ios)\b/i, label: 'Swift/iOS' },
+        { pattern: /(?:^|[\s,/(])(c\+\+|cpp)(?=$|[\s.,/?)!])/i, label: 'C++' },
+        { pattern: /(?:^|[\s,/(])(c#|csharp|\.net|dotnet)(?=$|[\s.,/?)!])/i, label: 'C#/.NET' },
+        { pattern: /\b(tensorflow|pytorch|keras|scikit|langchain)\b/i, label: 'ML/AI frameworks' },
+        { pattern: /\b(solidity|web3|blockchain)\b/i, label: 'Web3/Blockchain' },
+        { pattern: /\b(tailwind)\b/i, label: 'Tailwind CSS' }
+      ];
+
+      // DOM refs
+      const launcher = document.getElementById('recruiter-chat-launcher');
+      const panel = document.getElementById('recruiter-chat-panel');
+      const closeBtn = document.getElementById('rq-close-btn');
+      const resetBtn = document.getElementById('rq-reset-btn');
+      const settingsToggle = document.getElementById('rq-settings-toggle');
+      const settingsPanel = document.getElementById('rq-settings-panel');
+      const apiKeyInput = document.getElementById('rq-api-key-input');
+      const saveKeyBtn = document.getElementById('rq-save-key-btn');
+      const clearKeyBtn = document.getElementById('rq-clear-key-btn');
+      const keyStatusEl = document.getElementById('rq-key-status');
+      const modeLabelEl = document.getElementById('rq-mode-label');
+      const modeDotEl = document.getElementById('rq-mode-dot');
+      const messagesEl = document.getElementById('recruiter-chat-messages');
+      const chatForm = document.getElementById('rq-chat-form');
+      const chatInput = document.getElementById('rq-chat-input');
+      const sendBtn = document.getElementById('rq-send-btn');
+
+      if (!launcher || !panel || !messagesEl || !chatForm) return;
+
+      // Internal state
+      let isOpen = false;
+      let isBusy = false;
+      let conversationTurns = []; // Multi-turn context for optional Gemini mode
+
+      // --- Session Storage Helpers (Never hardcoded, never localStorage) ---
+      function getSessionApiKey() {
+        try {
+          return (sessionStorage.getItem(SESSION_KEY_STORAGE) || '').trim();
+        } catch (e) {
+          return '';
+        }
+      }
+
+      function setSessionApiKey(key) {
+        try {
+          if (key) {
+            sessionStorage.setItem(SESSION_KEY_STORAGE, key.trim());
+          } else {
+            sessionStorage.removeItem(SESSION_KEY_STORAGE);
+          }
+        } catch (e) {
+          // Ignore storage restrictions gracefully
+        }
+        updateModeIndicator();
+      }
+
+      function updateModeIndicator() {
+        const hasKey = Boolean(getSessionApiKey());
+        if (hasKey) {
+          modeLabelEl.textContent = 'Gemini Live';
+          keyStatusEl.textContent = 'Key saved (tab only)';
+          keyStatusEl.className = 'text-[10px] font-mono text-emerald-300';
+          modeDotEl.classList.add('rq-status-pulse');
+        } else {
+          modeLabelEl.textContent = 'Instant Q&A';
+          keyStatusEl.textContent = 'Local Engine Active';
+          keyStatusEl.className = 'text-[10px] font-mono text-slate-300';
+          modeDotEl.classList.remove('rq-status-pulse');
+        }
+      }
+
+      // --- Live cvState Getters ---
+      function getLiveProfile() {
+        const p = (typeof cvState !== 'undefined' && cvState && cvState.profile) ? cvState.profile : {};
+        return {
+          name: p.name || 'Ansh Raj Krishna',
+          location: p.location || 'Ghaziabad, UP, India',
+          email: p.email || 'krishnaanshraj@gmail.com',
+          phone: p.phone || '+91 9775948180',
+          github: p.github || 'ansh-redeem-it',
+          availableFor: p.availableFor || VERIFIED_KB.availability,
+          tagline: p.tagline || 'Full-Stack Web Developer (MERN) • MCA Candidate at Christ University, Delhi NCR',
+          bio: Array.isArray(p.bio) ? p.bio : []
+        };
+      }
+
+      function getAllClaimedSkillsLower() {
+        const set = new Set();
+        VERIFIED_KB.extraSkills.forEach(s => set.add(s.toLowerCase()));
+        if (typeof cvState !== 'undefined' && cvState) {
+          Object.values(cvState.skills || {}).forEach(arr => {
+            if (Array.isArray(arr)) arr.forEach(s => set.add(String(s).toLowerCase()));
+          });
+          (cvState.projects || []).forEach(proj => {
+            (proj.tags || []).forEach(t => set.add(String(t).toLowerCase()));
+          });
+        }
+        return set;
+      }
+
+      function contactLine() {
+        const p = getLiveProfile();
+        return `email **${p.email}** or call **${p.phone}**`;
+      }
+
+      // --- XSS-Safe Markdown-Lite Formatter ---
+      function formatAssistantText(raw) {
+        const safe = escapeHtml(raw);
+
+        // Convert inline formatting safely
+        const inline = (line) => line
+          .replace(/\*\*(.+?)\*\*/g, '<strong class="font-semibold text-brand-dark">$1</strong>')
+          .replace(/(^|[^*])\*([^*\n]+?)\*(?!\*)/g, '$1<em class="italic text-slate-500">$2</em>')
+          .replace(/`([^`]+)`/g, '<code class="px-1 py-0.5 rounded bg-brand-canvas border border-brand-border text-[11px] font-mono text-brand-dark">$1</code>')
+          .replace(/([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/g, '<a href="mailto:$1" class="text-brand-green font-medium underline underline-offset-2 hover:text-brand-greenHover break-all">$1</a>')
+          .replace(/github\.com\/([a-zA-Z0-9_-]+)/g, '<a href="https://github.com/$1" target="_blank" rel="noopener noreferrer" class="text-brand-green font-medium underline underline-offset-2 hover:text-brand-greenHover break-all">github.com/$1</a>');
+
+        const lines = safe.split(/\r?\n/);
+        let html = '';
+        let inList = false;
+
+        lines.forEach(line => {
+          const trimmed = line.trim();
+          const bulletMatch = trimmed.match(/^[-•*]\s+(.+)/);
+          if (bulletMatch) {
+            if (!inList) {
+              html += '<ul>';
+              inList = true;
+            }
+            html += `<li>${inline(bulletMatch[1])}</li>`;
+          } else {
+            if (inList) {
+              html += '</ul>';
+              inList = false;
+            }
+            if (trimmed === '') {
+              html += '<div class="h-1.5"></div>';
+            } else {
+              html += `<p class="leading-relaxed">${inline(trimmed)}</p>`;
+            }
+          }
+        });
+        if (inList) html += '</ul>';
+        return html;
+      }
+
+      // --- UI Message Builders ---
+      function scrollToBottom() {
+        requestAnimationFrame(() => {
+          messagesEl.scrollTop = messagesEl.scrollHeight;
+        });
+      }
+
+      function createCopyActionsBar() {
+        const p = getLiveProfile();
+        const bar = document.createElement('div');
+        bar.className = 'mt-2.5 pt-2 border-t border-brand-border/70 flex flex-wrap gap-1.5';
+
+        const emailBtn = document.createElement('button');
+        emailBtn.type = 'button';
+        emailBtn.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-brand-greenLight hover:bg-emerald-100 text-brand-green border border-brand-green/30 text-[11px] font-semibold transition-colors';
+        emailBtn.innerHTML = `<svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg><span>Copy Email</span>`;
+        emailBtn.addEventListener('click', () => copyToClipboard(p.email, 'Email address'));
+
+        const phoneBtn = document.createElement('button');
+        phoneBtn.type = 'button';
+        phoneBtn.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-brand-canvas hover:bg-slate-200/70 text-brand-dark border border-brand-border text-[11px] font-semibold transition-colors';
+        phoneBtn.innerHTML = `<svg class="w-3 h-3 text-brand-green shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg><span>Copy Phone</span>`;
+        phoneBtn.addEventListener('click', () => copyToClipboard(p.phone, 'Phone number'));
+
+        bar.appendChild(emailBtn);
+        bar.appendChild(phoneBtn);
+        return bar;
+      }
+
+      function appendMessage(role, text, options = {}) {
+        const wrapper = document.createElement('div');
+        wrapper.className = role === 'user' ? 'flex justify-end' : 'flex justify-start items-end gap-2';
+
+        if (role === 'assistant') {
+          const avatar = document.createElement('div');
+          avatar.className = 'w-6 h-6 rounded-full bg-brand-dark text-brand-emerald border border-brand-emerald/40 flex items-center justify-center text-[10px] font-display font-bold shrink-0 mb-0.5';
+          avatar.textContent = 'AR';
+          wrapper.appendChild(avatar);
+        }
+
+        const bubble = document.createElement('div');
+        if (role === 'user') {
+          bubble.className = 'rq-bubble max-w-[82%] rounded-2xl rounded-br-sm bg-emerald-50 border border-emerald-200/90 text-slate-800 px-3.5 py-2.5 text-xs sm:text-[13px] leading-relaxed shadow-sm';
+          bubble.textContent = text;
+        } else {
+          bubble.className = 'rq-bubble max-w-[85%] rounded-2xl rounded-bl-sm bg-white border border-brand-border text-slate-700 px-3.5 py-2.5 text-xs sm:text-[13px] shadow-sm';
+          bubble.innerHTML = formatAssistantText(text);
+
+          if (options.showContactActions) {
+            bubble.appendChild(createCopyActionsBar());
+          }
+          if (options.sourceBadge) {
+            const badge = document.createElement('div');
+            badge.className = 'mt-1.5 text-[10px] text-slate-400 font-medium';
+            badge.textContent = options.sourceBadge;
+            bubble.appendChild(badge);
+          }
+        }
+
+        wrapper.appendChild(bubble);
+        messagesEl.appendChild(wrapper);
+        scrollToBottom();
+      }
+
+      function appendQuickPrompts() {
+        const container = document.createElement('div');
+        container.id = 'rq-quick-prompts';
+        container.className = 'pl-8 pt-0.5 flex flex-wrap gap-1.5';
+
+        QUICK_PROMPTS.forEach(prompt => {
+          const chip = document.createElement('button');
+          chip.type = 'button';
+          chip.className = 'px-2.5 py-1.5 rounded-full text-[11px] font-medium bg-white hover:bg-brand-greenLight text-slate-700 hover:text-brand-green border border-brand-border hover:border-brand-green/50 transition-colors text-left shadow-sm';
+          chip.textContent = prompt;
+          chip.addEventListener('click', () => {
+            if (!isBusy) handleUserMessage(prompt);
+          });
+          container.appendChild(chip);
+        });
+
+        messagesEl.appendChild(container);
+        scrollToBottom();
+      }
+
+      function showTypingIndicator() {
+        const existing = document.getElementById('rq-typing');
+        if (existing) return;
+
+        const row = document.createElement('div');
+        row.id = 'rq-typing';
+        row.className = 'flex justify-start items-end gap-2';
+        row.innerHTML = `
+          <div class="w-6 h-6 rounded-full bg-brand-dark text-brand-emerald border border-brand-emerald/40 flex items-center justify-center text-[10px] font-display font-bold shrink-0 mb-0.5">AR</div>
+          <div class="bg-white border border-brand-border rounded-2xl rounded-bl-sm px-3.5 py-3 shadow-sm flex items-center gap-1.5" aria-label="Assistant is typing">
+            <span class="rq-dot w-1.5 h-1.5 rounded-full bg-brand-emerald"></span>
+            <span class="rq-dot w-1.5 h-1.5 rounded-full bg-brand-emerald"></span>
+            <span class="rq-dot w-1.5 h-1.5 rounded-full bg-brand-emerald"></span>
+          </div>
+        `;
+        messagesEl.appendChild(row);
+        scrollToBottom();
+      }
+
+      function hideTypingIndicator() {
+        const el = document.getElementById('rq-typing');
+        if (el) el.remove();
+      }
+
+      function renderWelcome() {
+        messagesEl.innerHTML = '';
+        conversationTurns = [];
+        const p = getLiveProfile();
+        appendMessage(
+          'assistant',
+          `Hi! I'm **${p.name}'s** portfolio assistant. Ask me anything about his MERN project **NeevX**, **Canara Bank** apprenticeship, education & CGPA, technical skills, or contact details.\n\n*Everything I share is strictly grounded in Ansh's verified profile.*`
+        );
+        appendQuickPrompts();
+      }
+
+      // --- Smart Local Knowledge Engine (Zero API Key Default) ---
+      function answerLocally(query) {
+        const q = query.toLowerCase().trim();
+        const p = getLiveProfile();
+        const skillsObj = (typeof cvState !== 'undefined' && cvState && cvState.skills) ? cvState.skills : {};
+        const projects = (typeof cvState !== 'undefined' && cvState && Array.isArray(cvState.projects)) ? cvState.projects : [];
+        const experience = (typeof cvState !== 'undefined' && cvState && Array.isArray(cvState.experience)) ? cvState.experience : [];
+        const education = (typeof cvState !== 'undefined' && cvState && Array.isArray(cvState.education)) ? cvState.education : [];
+        const certifications = (typeof cvState !== 'undefined' && cvState && Array.isArray(cvState.certifications)) ? cvState.certifications : [];
+        const extracurriculars = (typeof cvState !== 'undefined' && cvState && Array.isArray(cvState.extracurriculars)) ? cvState.extracurriculars : [];
+
+        // Guard 1: Confidential, unverified, or personal details we must not guess
+        if (/(ctc|salary|package|compensation|pay\b|stipend|expected\s+salary|notice\s+period|joining\s+date|when\s+can\s+(he|ansh)\s+join|immediately|relocat|visa|sponsorship|passport|marital|married|age\b|birthday|birth\s*date|\bdob\b|religion|caste|unreleased|secret\s+project|upcoming\s+project|private\s+repo|references?\b|referee|address\s+line|house\s+number|street\s+address|aadhaar|pan\s+card|weakness|salary\s+expectation)/i.test(q)) {
+          return {
+            text: `I don't have verified information on that and I'd rather not guess. Please reach out directly to ${p.name} via ${contactLine()} so he can answer accurately.`,
+            showContactActions: true
+          };
+        }
+
+        // Guard 2: UBGB EWC honest contribution rule
+        if (/(ubgb|ewc|gramin\s*bank)/i.test(q) && /(contribut|my\s+role|his\s+role|did\s+(he|ansh)\s+(code|build|make|do)|exact|solo|alone|individual|team|group|part\b|responsib|which\s+module)/i.test(q)) {
+          return {
+            text: `To be completely transparent: **UBGB EWC** (Uttar Bihar Gramin Bank Employee Welfare Council) was a collaborative final-year BCA academic group project built with **Flutter, Dart, Firebase, and Android**.\n\nThe project covered employee management, circulars, acts, roadmap/GIS, help desk, and security modules. For a breakdown of Ansh's specific hands-on parts, feel free to ${contactLine()}.`,
+            showContactActions: true
+          };
+        }
+
+        // Guard 3: Explicit check for technologies not claimed in live cvState or VERIFIED_KB
+        const claimed = getAllClaimedSkillsLower();
+        const unclaimedMatches = [];
+        for (const tech of KNOWN_TECH_WATCHLIST) {
+          if (tech.pattern.test(q)) {
+            const foundInLive = [...claimed].some(c => c.includes(tech.label.toLowerCase().split('/')[0]));
+            if (!foundInLive) unclaimedMatches.push(tech.label);
+          }
+        }
+        if (unclaimedMatches.length > 0) {
+          const listStr = unclaimedMatches.length === 1
+            ? `**${unclaimedMatches[0]}** is`
+            : `**${unclaimedMatches.slice(0, -1).join(', ')} and ${unclaimedMatches[unclaimedMatches.length - 1]}** are`;
+          const topicStr = unclaimedMatches.join(' / ');
+          return {
+            text: `${listStr} not currently listed on ${p.name}'s verified profile, so I won't claim it. His core verified stack focuses on **MERN** (React.js, Node.js, Express.js, MongoDB), **JavaScript, C, Python, SQL**, and **Flutter/Dart + Firebase**.\n\nTo confirm whether he has hands-on exposure or is learning ${topicStr}, please ${contactLine()}.`,
+            showContactActions: true
+          };
+        }
+
+        // Intent: Pure greetings
+        if (/^(hi|hello|hey|good\s+(morning|afternoon|evening)|namaste|hola|greetings)[!.,\s]*$/i.test(q)) {
+          return {
+            text: `Hello! Happy to help you learn about **${p.name}**. You can ask about his **NeevX** MERN project, **Canara Bank** apprenticeship, **skills**, **education & CGPA**, **sports**, or **contact details**.`,
+            showContactActions: false
+          };
+        }
+
+        // Intent: Thank you / Goodbye
+        if (/^(thanks|thank\s+you|ty|appreciate\s+it|great\s+thanks|bye|goodbye)[!.,\s]*$/i.test(q)) {
+          return {
+            text: `You're welcome! If you'd like to connect with **${p.name}** about an opportunity or interview, you can ${contactLine()}.`,
+            showContactActions: true
+          };
+        }
+
+        // Intent Scoring Table (reads live cvState dynamically)
+        const intents = [
+          {
+            name: 'contact',
+            score: 0,
+            keywords: ['contact', 'email', 'mail', 'gmail', 'phone', 'number', 'call', 'mobile', 'reach', 'github', 'linkedin', 'location', 'where', 'city', 'ghaziabad', 'india', 'connect', 'dm', 'message'],
+            respond: () => ({
+              text: `You can reach **${p.name}** directly:\n- **Location:** ${p.location}\n- **Email:** ${p.email}\n- **Phone:** ${p.phone}\n- **GitHub:** github.com/${p.github}\n\nUse the quick-copy buttons below to grab his email or phone in one click.`,
+              showContactActions: true
+            })
+          },
+          {
+            name: 'availability',
+            score: 0,
+            keywords: ['available', 'availability', 'hire', 'hiring', 'open to', 'opportunity', 'opportunities', 'role', 'roles', 'fresher', 'internship', 'intern', 'job', 'position', 'full-time', 'full stack role', 'work with', 'looking for'],
+            respond: () => ({
+              text: `Yes — **${p.name}** is open to **full-stack web development, software engineering, and internship/fresher opportunities**.\n\nFocus areas from his live profile: **${p.availableFor}**. Feel free to reach out via ${contactLine()}.`,
+              showContactActions: true
+            })
+          },
+          {
+            name: 'neevx',
+            score: 0,
+            keywords: ['neevx', 'college portal', 'campus', 'primary project', 'flagship', 'mca project', 'mern', 'recharts', 'jwt', 'bcrypt', 'rest api', 'restful', 'json api'],
+            respond: () => {
+              const neevx = projects.find(pr => /neevx/i.test(pr.id || '') || /neevx/i.test(pr.title || ''));
+              const summary = neevx?.summary || 'NeevX is an all-in-one college portal built to unify student notices, academic resources, and campus workflows.';
+              return {
+                text: `**NeevX** *(MCA Full-Stack Showcase)* — ${summary}\n- **Stack:** MERN (React.js, Node.js, Express.js, MongoDB)\n- **APIs & Auth:** RESTful JSON APIs with **JWT + bcrypt** authentication\n- **Visualization:** **Recharts** for interactive summary charts`,
+                showContactActions: false
+              };
+            }
+          },
+          {
+            name: 'ubgb',
+            score: 0,
+            keywords: ['ubgb', 'ewc', 'uttar bihar', 'gramin', 'welfare council', 'bca project', 'capstone', 'gis', 'flutter', 'dart', 'firebase', 'android', 'circulars'],
+            respond: () => ({
+              text: `**UBGB EWC** (Uttar Bihar Gramin Bank Employee Welfare Council) is ${p.name}'s **BCA final-year academic group project** (Patna Science College, 2021–2024).\n- **Stack:** Flutter, Dart, Firebase, Android (Android Studio)\n- **Scope:** Collaborative project covering employee management, circulars, acts repository, roadmap/GIS, help desk/inbox, and security modules.`,
+              showContactActions: false
+            })
+          },
+          {
+            name: 'projects',
+            score: 0,
+            keywords: ['project', 'projects', 'portfolio', 'built', 'build', 'apps', 'applications', 'showcase', 'work samples', 'demos'],
+            respond: () => {
+              if (!projects.length) {
+                return { text: `No projects are currently listed on ${p.name}'s profile. Please ${contactLine()} for details.`, showContactActions: true };
+              }
+              const list = projects.slice(0, 5).map(pr => `- **${pr.title}** — ${pr.badge || 'Featured Project'}`).join('\n');
+              return {
+                text: `${p.name} currently showcases **${projects.length} featured project${projects.length > 1 ? 's' : ''}**:\n${list}\n\nAsk specifically about **NeevX** or **UBGB EWC** for architecture details.`,
+                showContactActions: false
+              };
+            }
+          },
+          {
+            name: 'experience',
+            score: 0,
+            keywords: ['experience', 'canara', 'bank', 'banking', 'apprentice', 'apprenticeship', 'nats', 'work', 'employment', 'history', 'career', 'kyc', 'compliance', 'regulatory', 'background'],
+            respond: () => {
+              const exp0 = experience[0];
+              const orgLine = exp0 ? `${exp0.role} at **${exp0.org}** (${VERIFIED_KB.canaraPeriod})` : `Graduate Apprentice at **Canara Bank** (${VERIFIED_KB.canaraPeriod})`;
+              const extras = experience.slice(1).map(e => `- **${e.role}, ${e.org}** (${e.period})`).join('\n');
+              return {
+                text: `${p.name} served as a ${orgLine} under the **National Apprenticeship Training Scheme (NATS), Apprentices Act 1961, Govt. of India**.\n- Gained exposure to branch-level banking operations, customer service workflows, documentation accuracy, and regulatory compliance.${extras ? `\n\nAdditional listed roles:\n${extras}` : ''}`,
+                showContactActions: false
+              };
+            }
+          },
+          {
+            name: 'education',
+            score: 0,
+            keywords: ['education', 'degree', 'mca', 'bca', 'cgpa', 'gpa', 'grade', 'score', 'marks', 'percentage', 'christ', 'patna', 'university', 'college', 'academic', 'coursework', 'subjects', 'study', 'studying', 'graduate', 'postgraduate', 'qualification'],
+            respond: () => {
+              const mca = education.find(e => /mca/i.test(e.degree || ''));
+              const bca = education.find(e => /bca/i.test(e.degree || ''));
+              const mcaText = mca
+                ? `**${mca.degree}** — ${mca.school} (${mca.period}). Coursework includes ${VERIFIED_KB.mcaCoursework.join(', ')}.`
+                : `**MCA** — Christ University, Delhi NCR Campus (2026–Present). Coursework includes ${VERIFIED_KB.mcaCoursework.join(', ')}.`;
+              const bcaText = bca
+                ? `**${bca.degree}** — ${bca.school} (${bca.period}), **${bca.badge || 'CGPA: 8.21'}**.`
+                : `**BCA** — ${VERIFIED_KB.bcaDetail}.`;
+              return {
+                text: `Here is ${p.name}'s verified academic background:\n- ${mcaText}\n- ${bcaText}`,
+                showContactActions: false
+              };
+            }
+          },
+          {
+            name: 'skills',
+            score: 0,
+            keywords: ['skill', 'skills', 'tech', 'stack', 'technology', 'technologies', 'language', 'languages', 'framework', 'tool', 'tools', 'database', 'frontend', 'backend', 'know', 'knows', 'proficient', 'react', 'node', 'express', 'mongodb', 'javascript', 'html', 'css', 'python', 'sql', 'postman', 'git', 'vs code', 'vscode'],
+            respond: () => {
+              // Merge live cvState.skills dynamically with verified baseline skills
+              const frontend = new Set([...(skillsObj['Frontend & Mobile'] || []), 'React.js', 'HTML5', 'CSS3', 'JavaScript', 'Recharts', 'Flutter/Dart']);
+              const backend = new Set([...(skillsObj['Backend & APIs'] || []), 'Node.js', 'Express.js', 'REST APIs', 'JWT', 'bcrypt']);
+              const db = new Set([...(skillsObj['Database & Cloud'] || []), 'MongoDB', 'SQL', 'Firebase']);
+              const tools = new Set([...(skillsObj['Languages & Tools'] || []), 'C', 'Python', 'Git/GitHub', 'Postman', 'VS Code', 'Android Studio']);
+
+              // Clean duplicates like HTML vs HTML5 for neat display
+              const clean = (s) => [...s].filter((item, _, arr) => {
+                if (item === 'HTML' && arr.includes('HTML5')) return false;
+                if (item === 'CSS' && arr.includes('CSS3')) return false;
+                if (item === 'React' && arr.includes('React.js')) return false;
+                if (item === 'Git' && arr.includes('Git/GitHub')) return false;
+                if ((item === 'Flutter' || item === 'Dart') && arr.includes('Flutter/Dart')) return false;
+                return true;
+              }).join(', ');
+
+              return {
+                text: `${p.name}'s verified technical stack (synced with his live CV):\n- **Frontend & Mobile:** ${clean(frontend)}\n- **Backend & Auth:** ${clean(backend)}\n- **Database & Cloud:** ${clean(db)}\n- **Languages & Tools:** ${clean(tools)}`,
+                showContactActions: false
+              };
+            }
+          },
+          {
+            name: 'sports',
+            score: 0,
+            keywords: ['sport', 'sports', 'basketball', 'volleyball', 'pedagogy', 'extracurricular', 'extracurriculars', 'hobby', 'hobbies', 'activity', 'activities', 'interest', 'interests', 'outside', 'strength', 'strengths', 'soft skill', 'teamwork', 'leadership', 'discipline'],
+            respond: () => {
+              const liveExtras = extracurriculars.map(e => e.title).filter(Boolean).join('; ');
+              return {
+                text: `Outside of coding, ${p.name} participates in **competitive Basketball (Pedagogy League)** and **Volleyball**${liveExtras && !/basketball/i.test(liveExtras) ? `, plus ${liveExtras}` : ''}.\n\nThese team sports highlight his **teamwork, discipline, communication, and composure under pressure**.`,
+                showContactActions: false
+              };
+            }
+          },
+          {
+            name: 'certifications',
+            score: 0,
+            keywords: ['cert', 'certification', 'certifications', 'certificate', 'certificates', 'course', 'courses', 'award', 'awards', 'achievement', 'achievements', 'credential', 'credentials', 'badge'],
+            respond: () => {
+              if (!certifications.length) {
+                return {
+                  text: `No separate online certifications are currently listed on ${p.name}'s live CV, though he completed the Government of India **NATS Graduate Apprenticeship** at Canara Bank (2025 – Jan 2026). For any additional certificates, feel free to ${contactLine()}.`,
+                  showContactActions: true
+                };
+              }
+              const list = certifications.map(c => `- **${c.title}** — ${c.issuer || 'Verified'} (${c.year || ''})`).join('\n');
+              return {
+                text: `Verified certifications listed on ${p.name}'s live CV:\n${list}`,
+                showContactActions: false
+              };
+            }
+          },
+          {
+            name: 'summary',
+            score: 0,
+            keywords: ['who is', 'about', 'summary', 'intro', 'introduce', 'overview', 'profile', 'tell me about', 'yourself', 'ansh', 'bio', 'describe'],
+            respond: () => ({
+              text: `**${p.name}** is a **${p.tagline}** based in **${p.location}**.\n\nHe holds a **BCA (8.21 CGPA)** from Patna Science College, Patna University, and completed a **Graduate Apprenticeship at Canara Bank (2025 – Jan 2026)** under NATS. His flagship project is **NeevX**, a full-stack **MERN** college portal, and he is open to full-stack, software engineering, and internship/fresher roles.`,
+              showContactActions: false
+            })
+          }
+        ];
+
+        // Keyword scoring (longer phrase matches weigh more)
+        intents.forEach(intent => {
+          intent.keywords.forEach(kw => {
+            const escaped = kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            const regex = kw.includes(' ') ? new RegExp(escaped, 'i') : new RegExp(`\\b${escaped}\\b`, 'i');
+            if (regex.test(q)) {
+              intent.score += kw.includes(' ') ? 3 : 2;
+            }
+          });
+        });
+
+        // Slight priority boost for specific intents over broad "summary" ("tell me about NeevX")
+        const specificBest = intents.filter(i => i.name !== 'summary').sort((a, b) => b.score - a.score)[0];
+        if (specificBest && specificBest.score >= 2) {
+          return specificBest.respond();
+        }
+
+        const summaryIntent = intents.find(i => i.name === 'summary');
+        if (summaryIntent && summaryIntent.score >= 2) {
+          return summaryIntent.respond();
+        }
+
+        // Graceful fallback for anything not covered in verified data
+        return {
+          text: `I don't have a verified answer for that in ${p.name}'s portfolio, so I won't guess. You can ask about his **skills**, **NeevX**, **UBGB EWC**, **Canara Bank experience**, **education & CGPA**, or reach him directly via ${contactLine()}.`,
+          showContactActions: true
+        };
+      }
+
+      // --- Optional Gemini API Mode (Grounded System Prompt + Safe Fallback) ---
+      function buildRecruiterSystemPrompt() {
+        const p = getLiveProfile();
+        return `You are "Ansh's Portfolio Assistant", a read-only recruiter Q&A chatbot embedded on Ansh Raj Krishna's portfolio website.
+
+STRICT RULES:
+1. Answer ONLY using the Verified Knowledge Base and Live CV JSON below. Do NOT invent or assume facts.
+2. If a recruiter asks anything not covered (e.g., expected CTC, salary, notice period, unreleased projects, personal details, or skills not claimed), politely decline to guess and direct them to email ${p.email} or call ${p.phone}.
+3. Honesty rule for UBGB EWC: If asked about Ansh's exact coding contribution on UBGB EWC, state honestly that it was a collaborative final-year academic group project covering employee management, circulars, acts, roadmap/GIS, help desk, and security modules.
+4. Tone: professional, direct, warm, concise (2–4 sentences or short bullet points using "- "). Never output code changes or edit CV data.
+
+VERIFIED KNOWLEDGE BASE SUPPLEMENT:
+- Name & Location: Ansh Raj Krishna | Ghaziabad, UP, India | Email: krishnaanshraj@gmail.com | Phone: +91 9775948180 | GitHub: ansh-redeem-it
+- MCA: Christ University, Delhi NCR Campus (2026–Present). Coursework: ${VERIFIED_KB.mcaCoursework.join(', ')}.
+- BCA: ${VERIFIED_KB.bcaDetail}.
+- Experience: Graduate Apprentice, Canara Bank (${VERIFIED_KB.canaraPeriod}), ${VERIFIED_KB.canaraDetail}
+- NeevX (MCA — Primary Full-Stack Showcase): All-in-one college portal, MERN stack (React.js, Node.js, Express.js, MongoDB), RESTful JSON APIs, JWT + bcrypt auth, Recharts.
+- UBGB EWC (BCA Final Group Project): Flutter, Dart, Firebase, Android. ${VERIFIED_KB.ubgbHonestyNote}
+- Technical Skills: React.js, Node.js, Express.js, MongoDB, JavaScript, HTML5, CSS3, REST APIs, JWT, bcrypt, Recharts, C, Python, SQL, Git/GitHub, Postman, Flutter/Dart, Firebase, VS Code, Android Studio.
+- Sports & Extracurriculars: ${VERIFIED_KB.sportsSummary}
+- Availability: ${VERIFIED_KB.availability}
+
+LIVE CV JSON STATE (always reflects owner updates):
+${JSON.stringify(typeof cvState !== 'undefined' ? cvState : {})}`;
+      }
+
+      async function callRecruiterGemini(userText, apiKey) {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 15000);
+
+        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_CHAT_MODEL}:generateContent?key=${encodeURIComponent(apiKey)}`;
+        const contents = [
+          ...conversationTurns.slice(-8),
+          { role: 'user', parts: [{ text: userText }] }
+        ];
+
+        try {
+          const response = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            signal: controller.signal,
+            body: JSON.stringify({
+              systemInstruction: { parts: [{ text: buildRecruiterSystemPrompt() }] },
+              contents,
+              generationConfig: {
+                temperature: 0.25,
+                maxOutputTokens: 320
+              }
+            })
+          });
+
+          if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+          }
+          const data = await response.json();
+          const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+          if (!reply) throw new Error('Empty reply');
+          return reply;
+        } finally {
+          clearTimeout(timeoutId);
+        }
+      }
+
+      function shouldShowContactButtons(query, replyText) {
+        const p = getLiveProfile();
+        const asksContact = /(contact|email|mail|phone|number|call|reach|hire|available|ctc|salary|notice|github|location)/i.test(query);
+        const mentionsContact = replyText.includes(p.email) || replyText.includes(p.phone) || /not\s+guess|don't\s+have/i.test(replyText);
+        return asksContact || mentionsContact;
+      }
+
+      // --- Main Message Handler ---
+      async function handleUserMessage(rawText) {
+        const text = rawText.trim();
+        if (!text || isBusy) return;
+
+        // Remove initial quick-prompt chips after first interaction
+        const chips = document.getElementById('rq-quick-prompts');
+        if (chips) chips.remove();
+
+        appendMessage('user', text);
+        chatInput.value = '';
+        isBusy = true;
+        sendBtn.disabled = true;
+        showTypingIndicator();
+
+        const apiKey = getSessionApiKey();
+
+        try {
+          if (apiKey) {
+            try {
+              const geminiReply = await callRecruiterGemini(text, apiKey);
+              conversationTurns.push(
+                { role: 'user', parts: [{ text }] },
+                { role: 'model', parts: [{ text: geminiReply }] }
+              );
+              hideTypingIndicator();
+              appendMessage('assistant', geminiReply, {
+                showContactActions: shouldShowContactButtons(text, geminiReply),
+                sourceBadge: 'Answered via Gemini Live'
+              });
+              return;
+            } catch (apiErr) {
+              // Silent graceful fallback to Local Knowledge Engine (no ugly errors)
+            }
+          }
+
+          // Subtle natural pause so the typing indicator feels responsive
+          await new Promise(resolve => setTimeout(resolve, apiKey ? 180 : 320));
+          const localRes = answerLocally(text);
+          conversationTurns.push(
+            { role: 'user', parts: [{ text }] },
+            { role: 'model', parts: [{ text: localRes.text }] }
+          );
+          hideTypingIndicator();
+          appendMessage('assistant', localRes.text, {
+            showContactActions: Boolean(localRes.showContactActions),
+            sourceBadge: apiKey ? 'Instant Local Q&A (fallback)' : ''
+          });
+        } finally {
+          hideTypingIndicator();
+          isBusy = false;
+          sendBtn.disabled = false;
+          if (isOpen) chatInput.focus();
+        }
+      }
+
+      // --- Open / Close / Reset Controls ---
+      function openChat() {
+        isOpen = true;
+        panel.classList.add('open');
+        launcher.classList.add('hidden-while-open');
+        launcher.setAttribute('aria-expanded', 'true');
+        updateModeIndicator();
+        setTimeout(() => chatInput.focus(), 160);
+      }
+
+      function closeChat() {
+        isOpen = false;
+        panel.classList.remove('open');
+        launcher.classList.remove('hidden-while-open');
+        launcher.setAttribute('aria-expanded', 'false');
+        settingsPanel.classList.remove('open');
+        settingsToggle.setAttribute('aria-expanded', 'false');
+      }
+
+      launcher.addEventListener('click', openChat);
+      closeBtn.addEventListener('click', closeChat);
+
+      resetBtn.addEventListener('click', () => {
+        if (isBusy) return;
+        renderWelcome();
+        showToast('Recruiter chat reset.');
       });
-    });
-    renderNeevxTab('overview');
 
-    // UBGB EWC Tab Content
-    const ubgbContent = {
-      objectives: `
-        <div class="space-y-5">
-          <div class="space-y-2">
-            <div class="text-xs font-bold uppercase tracking-wider text-brand-green">Overview &amp; Objectives</div>
-            <h3 class="font-display text-xl font-bold text-brand-dark">Purpose &amp; Primary Objectives</h3>
-            <p class="text-sm text-slate-700 leading-relaxed">
-              UBGB EWC (Uttar Bihar Gramin Bank Employee Welfare Council) is designed to streamline administrative efficiency, employee management, and internal communication across the bank.
-            </p>
-          </div>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div class="bg-white border border-brand-border rounded-lg p-5 safe-child">
-              <div class="text-xs font-bold uppercase tracking-wider text-brand-green mb-2">Core Objectives</div>
-              <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1.5">
-                <li><strong>Digitalize Employee Management:</strong> Add, store, and retrieve employee records.</li>
-                <li><strong>Administrative Efficiency:</strong> Manage higher officials' details and tasks.</li>
-                <li><strong>Centralized Communication:</strong> Deliver notices, circulars, and updates.</li>
-                <li><strong>Information Repository:</strong> Central store for banking &amp; employee acts.</li>
-                <li><strong>Easy Navigation:</strong> Regional office locations with straightforward navigation.</li>
-                <li><strong>Help Desk &amp; Complaint Inbox:</strong> Support inquiries and employee feedback.</li>
-              </ul>
-            </div>
-            <div class="bg-white border border-brand-border rounded-lg p-5 safe-child">
-              <div class="text-xs font-bold uppercase tracking-wider text-brand-green mb-2.5">Tech Stack Tags</div>
-              <div class="flex flex-wrap gap-1.5">
-                ${['Android', 'Dart', 'Flutter', 'Firebase (Firestore & Auth)', 'VS Code', 'Android Studio', 'Windows 10/11'].map(pill).join('')}
-              </div>
-            </div>
-          </div>
-        </div>
-      `,
-      categories: `
-        <div class="space-y-5">
-          <div>
-            <div class="text-xs font-bold uppercase tracking-wider text-brand-green">Categories &amp; Features</div>
-            <h3 class="font-display text-xl font-bold text-brand-dark mt-0.5">System Domains &amp; Capabilities</h3>
-          </div>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div class="bg-white border border-brand-border rounded-lg p-5 safe-child">
-              <h4 class="font-display font-bold text-brand-dark text-sm mb-2.5">Project Categories</h4>
-              <div class="flex flex-wrap gap-1.5">
-                ${['ERP', 'HRMS', 'Communication & Information Management', 'Regulatory & Compliance', 'GIS (Roadmap)', 'CRM'].map(pill).join('')}
-              </div>
-            </div>
-            <div class="bg-white border border-brand-border rounded-lg p-5 safe-child">
-              <h4 class="font-display font-bold text-brand-dark text-sm mb-2">Key Features</h4>
-              <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1">
-                <li>Employee Details &amp; Bank Details</li>
-                <li>Administration &amp; Roadmap (GIS)</li>
-                <li>Circulars &amp; Acts Repository</li>
-                <li>Navigation Bar: Gallery, About Us, Help Desk, Inbox</li>
-                <li>Policy Management</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      `,
-      modules: `
-        <div class="space-y-4">
-          <div>
-            <div class="text-xs font-bold uppercase tracking-wider text-brand-green">Core Modules</div>
-            <h3 class="font-display text-xl font-bold text-brand-dark mt-0.5">Documented Modules (1–8 + 13)</h3>
-          </div>
-          <div class="grid gap-4" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
-            <div class="bg-white border border-brand-border rounded-lg p-4 safe-child">
-              <div class="text-[11px] font-bold text-brand-green uppercase tracking-wider mb-1">Module 01</div>
-              <h4 class="font-display font-bold text-brand-dark text-sm mb-1">Employee Management</h4>
-              <p class="text-xs text-slate-700 leading-relaxed">Add, view, edit, search, and filter employee records in a searchable directory.</p>
-            </div>
-            <div class="bg-white border border-brand-border rounded-lg p-4 safe-child">
-              <div class="text-[11px] font-bold text-brand-green uppercase tracking-wider mb-1">Module 02</div>
-              <h4 class="font-display font-bold text-brand-dark text-sm mb-1">Bank Information</h4>
-              <p class="text-xs text-slate-700 leading-relaxed">Bank profile, history, mission, vision, achievements, and branch service details.</p>
-            </div>
-            <div class="bg-white border border-brand-border rounded-lg p-4 safe-child">
-              <div class="text-[11px] font-bold text-brand-green uppercase tracking-wider mb-1">Module 03</div>
-              <h4 class="font-display font-bold text-brand-dark text-sm mb-1">Administration</h4>
-              <p class="text-xs text-slate-700 leading-relaxed">Higher officials directory, org chart, approvals, transfers, and promotions.</p>
-            </div>
-            <div class="bg-white border border-brand-border rounded-lg p-4 safe-child">
-              <div class="text-[11px] font-bold text-brand-green uppercase tracking-wider mb-1">Module 04</div>
-              <h4 class="font-display font-bold text-brand-dark text-sm mb-1">Roadmap (GIS)</h4>
-              <p class="text-xs text-slate-700 leading-relaxed">Regional office directory and interactive map navigation for branches and offices.</p>
-            </div>
-            <div class="bg-white border border-brand-border rounded-lg p-4 safe-child">
-              <div class="text-[11px] font-bold text-brand-green uppercase tracking-wider mb-1">Module 05</div>
-              <h4 class="font-display font-bold text-brand-dark text-sm mb-1">Circulars &amp; Notices</h4>
-              <p class="text-xs text-slate-700 leading-relaxed">Upload, update, delete circulars, automated notifications, and archive storage.</p>
-            </div>
-            <div class="bg-white border border-brand-border rounded-lg p-4 safe-child">
-              <div class="text-[11px] font-bold text-brand-green uppercase tracking-wider mb-1">Module 06</div>
-              <h4 class="font-display font-bold text-brand-dark text-sm mb-1">Acts &amp; Regulations</h4>
-              <p class="text-xs text-slate-700 leading-relaxed">Repository of banking and employee acts with search and filter tools.</p>
-            </div>
-            <div class="bg-white border border-brand-border rounded-lg p-4 safe-child">
-              <div class="text-[11px] font-bold text-brand-green uppercase tracking-wider mb-1">Module 07</div>
-              <h4 class="font-display font-bold text-brand-dark text-sm mb-1">Navigation</h4>
-              <p class="text-xs text-slate-700 leading-relaxed">Integrated Gallery, About Us, Help Desk support, and employee complaint Inbox.</p>
-            </div>
-            <div class="bg-white border border-brand-border rounded-lg p-4 safe-child">
-              <div class="text-[11px] font-bold text-brand-green uppercase tracking-wider mb-1">Module 08</div>
-              <h4 class="font-display font-bold text-brand-dark text-sm mb-1">Communication</h4>
-              <p class="text-xs text-slate-700 leading-relaxed">Secure internal messaging system for direct communication among employees.</p>
-            </div>
-            <div class="bg-white border border-brand-border rounded-lg p-4 border-l-4 border-l-brand-green safe-child">
-              <div class="text-[11px] font-bold text-brand-green uppercase tracking-wider mb-1">Module 13</div>
-              <h4 class="font-display font-bold text-brand-dark text-sm mb-1">Security Module (Data Encryption)</h4>
-              <p class="text-xs text-slate-700 leading-relaxed">Ensures data security and protection of sensitive employee and bank records through encryption.</p>
-            </div>
-          </div>
-        </div>
-      `,
-      techstack: `
-        <div class="space-y-4">
-          <div>
-            <div class="text-xs font-bold uppercase tracking-wider text-brand-green">Tech Stack</div>
-            <h3 class="font-display text-xl font-bold text-brand-dark mt-0.5">Android, Dart, Flutter &amp; Firebase</h3>
-          </div>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div class="bg-white border border-brand-border rounded-lg p-5 safe-child">
-              <h4 class="font-display font-bold text-brand-dark text-sm mb-1.5">Android Platform</h4>
-              <p class="text-xs text-slate-700 leading-relaxed">Linux kernel-based open-source OS with customizable UI, Google services integration, and wide device compatibility. Developed on Windows 10/11.</p>
-            </div>
-            <div class="bg-white border border-brand-border rounded-lg p-5 safe-child">
-              <h4 class="font-display font-bold text-brand-dark text-sm mb-1.5">Dart</h4>
-              <p class="text-xs text-slate-700 leading-relaxed">Object-oriented language with strong typing (static &amp; dynamic), garbage collection, async/await concurrency &amp; isolates, and rich standard library.</p>
-            </div>
-            <div class="bg-white border border-brand-border rounded-lg p-5 safe-child">
-              <h4 class="font-display font-bold text-brand-dark text-sm mb-1.5">Flutter</h4>
-              <p class="text-xs text-slate-700 leading-relaxed">Cross-platform UI toolkit with a rich widget library, hot reload for rapid iteration, customizable UI, and native ARM compilation.</p>
-            </div>
-            <div class="bg-white border border-brand-border rounded-lg p-5 safe-child">
-              <h4 class="font-display font-bold text-brand-dark text-sm mb-1.5">Firebase Suite</h4>
-              <p class="text-xs text-slate-700 leading-relaxed">Real-time Database, Cloud Firestore, Authentication, Cloud Functions, Cloud Storage, Analytics, Crashlytics, and Hosting.</p>
-            </div>
-          </div>
-        </div>
-      `,
-      lifecycle: `
-        <div class="space-y-4">
-          <div>
-            <div class="text-xs font-bold uppercase tracking-wider text-brand-green">Development Lifecycle</div>
-            <h3 class="font-display text-xl font-bold text-brand-dark mt-0.5">9-Stage Engineering Process</h3>
-          </div>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div class="bg-white border border-brand-border rounded-lg p-5 safe-child">
-              <div class="text-[11px] font-bold text-brand-green uppercase tracking-wider mb-1">Stage 01</div>
-              <h4 class="font-display font-bold text-brand-dark text-sm mb-1.5">Planning &amp; Requirement Analysis</h4>
-              <p class="text-xs text-slate-700 leading-relaxed">Defined objectives, conducted stakeholder meetings, authored the SRS document, and prioritized features by feasibility.</p>
-            </div>
-            <div class="bg-white border border-brand-border rounded-lg p-5 safe-child">
-              <div class="text-[11px] font-bold text-brand-green uppercase tracking-wider mb-1">Stage 02</div>
-              <h4 class="font-display font-bold text-brand-dark text-sm mb-1.5">Designing the Application</h4>
-              <p class="text-xs text-slate-700 leading-relaxed">Wireframing, prototyping, and UI design in Figma/Adobe XD; structured system, Firebase database, and reusable Flutter components.</p>
-            </div>
-            <div class="bg-white border border-brand-border rounded-lg p-5 safe-child">
-              <div class="text-[11px] font-bold text-brand-green uppercase tracking-wider mb-1">Stage 03</div>
-              <h4 class="font-display font-bold text-brand-dark text-sm mb-1.5">Setting Up Development Environment</h4>
-              <p class="text-xs text-slate-700 leading-relaxed">Installed Flutter &amp; Dart SDKs, configured Firebase Console, and set up VS Code and Android Studio.</p>
-            </div>
-            <div class="bg-white border border-brand-border rounded-lg p-5 safe-child">
-              <div class="text-[11px] font-bold text-brand-green uppercase tracking-wider mb-1">Stage 04</div>
-              <h4 class="font-display font-bold text-brand-dark text-sm mb-1.5">Frontend Development with Flutter</h4>
-              <p class="text-xs text-slate-700 leading-relaxed">Built UI with Stateless/Stateful widgets, layout widgets, Navigator &amp; Routes, custom widgets, and state management (Provider, Riverpod, or Bloc).</p>
-            </div>
-            <div class="bg-white border border-brand-border rounded-lg p-5 safe-child">
-              <div class="text-[11px] font-bold text-brand-green uppercase tracking-wider mb-1">Stage 05</div>
-              <h4 class="font-display font-bold text-brand-dark text-sm mb-1.5">Backend Development with Firebase</h4>
-              <p class="text-xs text-slate-700 leading-relaxed">Designed Cloud Firestore collections and documents for employees, notices, and acts with CRUD operations and Firebase Auth.</p>
-            </div>
-            <div class="bg-white border border-brand-border rounded-lg p-5 safe-child">
-              <div class="text-[11px] font-bold text-brand-green uppercase tracking-wider mb-1">Stage 06</div>
-              <h4 class="font-display font-bold text-brand-dark text-sm mb-1.5">Core Feature Implementation</h4>
-              <p class="text-xs text-slate-700 leading-relaxed">Implemented Administration, Circulars &amp; Notices, Acts &amp; Regulations, Navigation &amp; Roadmap, and Help Desk / Complaint tools.</p>
-            </div>
-            <div class="bg-white border border-brand-border rounded-lg p-5 border-l-4 border-l-brand-green safe-child">
-              <div class="text-[11px] font-bold text-brand-green uppercase tracking-wider mb-1">Stage 07</div>
-              <h4 class="font-display font-bold text-brand-dark text-sm mb-1.5">Testing</h4>
-              <p class="text-xs text-slate-700 leading-relaxed">Unit Testing (Dart <code>test</code> package), Integration Testing across modules, UI Testing, and User Acceptance Testing (UAT).</p>
-            </div>
-            <div class="bg-white border border-brand-border rounded-lg p-5 border-l-4 border-l-brand-green safe-child">
-              <div class="text-[11px] font-bold text-brand-green uppercase tracking-wider mb-1">Stage 08</div>
-              <h4 class="font-display font-bold text-brand-dark text-sm mb-1.5">Deployment</h4>
-              <p class="text-xs text-slate-700 leading-relaxed">Flutter builds targeting Android/iOS/Web, CI/CD pipelines (GitHub Actions, GitLab CI, CircleCI), Play Store, App Store, and Firebase Hosting.</p>
-            </div>
-            <div class="bg-white border border-brand-border rounded-lg p-5 border-l-4 border-l-brand-green md:col-span-2 safe-child">
-              <div class="text-[11px] font-bold text-brand-green uppercase tracking-wider mb-1">Stage 09</div>
-              <h4 class="font-display font-bold text-brand-dark text-sm mb-1.5">Maintenance &amp; Updates</h4>
-              <p class="text-xs text-slate-700 leading-relaxed">Ongoing monitoring via Firebase Analytics and Crashlytics, regular feature and bug-fix updates based on user feedback, and continuous user support via the Help Desk module.</p>
-            </div>
-          </div>
-        </div>
-      `
-    };
-
-    const ubgbTabPanel = document.getElementById('ubgb-tab-panel');
-    const ubgbTabBtns = document.querySelectorAll('.ubgb-tab-btn');
-
-    function renderUbgbTab(key) {
-      ubgbTabPanel.innerHTML = ubgbContent[key] || '';
-    }
-
-    ubgbTabBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        ubgbTabBtns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        renderUbgbTab(btn.getAttribute('data-ubgb-tab'));
+      settingsToggle.addEventListener('click', () => {
+        const opening = !settingsPanel.classList.contains('open');
+        settingsPanel.classList.toggle('open', opening);
+        settingsToggle.setAttribute('aria-expanded', String(opening));
+        if (opening) {
+          apiKeyInput.value = getSessionApiKey();
+          setTimeout(() => apiKeyInput.focus(), 120);
+        }
       });
-    });
-    renderUbgbTab('objectives');
+
+      saveKeyBtn.addEventListener('click', () => {
+        const val = apiKeyInput.value.trim();
+        setSessionApiKey(val);
+        showToast(val ? 'Gemini API key saved for this tab session.' : 'Cleared key — using Instant Local Q&A.');
+        settingsPanel.classList.remove('open');
+        settingsToggle.setAttribute('aria-expanded', 'false');
+      });
+
+      clearKeyBtn.addEventListener('click', () => {
+        apiKeyInput.value = '';
+        setSessionApiKey('');
+        showToast('Gemini API key cleared. Using Instant Local Q&A.');
+      });
+
+      chatForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        handleUserMessage(chatInput.value);
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && isOpen) {
+          closeChat();
+        }
+      });
+
+      // Boot chatbot UI
+      updateModeIndicator();
+      renderWelcome();
+    })();
   </script>
 </body>
 </html>
