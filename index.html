@@ -829,7 +829,7 @@
        1. DEFAULT VERIFIED CV STATE (Single Source of Truth)
        All sections on the page are rendered dynamically from this JSON object.
        ========================================================================= */
-    const STORAGE_KEY = 'ansh_living_cv_state_v1';
+    const STORAGE_KEY = 'ansh_living_cv_state_v2';
     const HISTORY_KEY = 'ansh_living_cv_history_v1';
 
     const DEFAULT_CV_STATE = {
@@ -970,6 +970,20 @@
           school: 'Patna Science College, Patna University',
           badge: 'CGPA: 8.21',
           description: 'Graduated with 8.21 CGPA, building strong core foundations in C programming, SQL, relational databases, and software development fundamentals.'
+        },
+        {
+          period: 'Class XII (10+2)',
+          degree: 'Intermediate (10+2)',
+          school: 'Geeta Devi DAV Public School, Bhandarkola, Jharkhand – 814114',
+          badge: '82.4%',
+          description: 'Completed Intermediate (10+2) with 82.4% marks from Geeta Devi DAV Public School, Bhandarkola, Deoghar, Jharkhand (PIN: 814114).'
+        },
+        {
+          period: 'Class X (10th)',
+          degree: 'Matriculation (10th)',
+          school: 'Radiant International School, Khagaul, Patna – 801503',
+          badge: '77.8%',
+          description: 'Completed Matriculation (10th) with 77.8% marks from Radiant International School, Khagaul, Patna (PIN: 801503).'
         }
       ],
       certifications: [],
@@ -1662,6 +1676,8 @@ Keep claims accurate, concise, and professional.`;
         canaraDetail: 'National Apprenticeship Training Scheme (NATS), Apprentices Act 1961, Govt. of India. Exposure to branch-level banking operations, customer service workflows, documentation accuracy, and regulatory compliance.',
         mcaCoursework: ['C programming', 'Python', 'Data Structures & Algorithms', 'Operating Systems', 'Software Engineering', 'Research Methodology'],
         bcaDetail: 'Patna Science College, Patna University (2021–2024), CGPA: 8.21',
+        interDetail: 'Geeta Devi DAV Public School, Bhandarkola, Deoghar, Jharkhand (PIN: 814114) — 82.4%',
+        matricDetail: 'Radiant International School, Khagaul, Patna (PIN: 801503) — 77.8%',
         extraSkills: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'JavaScript', 'HTML5', 'CSS3', 'REST APIs', 'JWT', 'bcrypt', 'Recharts', 'C', 'Python', 'SQL', 'Git/GitHub', 'Git', 'GitHub', 'Postman', 'Flutter/Dart', 'Flutter', 'Dart', 'Firebase', 'VS Code', 'Android Studio', 'Android'],
         ubgbHonestyNote: 'It was a collaborative final-year academic group project covering employee management, circulars, acts, roadmap/GIS, help desk, and security modules.',
         sportsSummary: 'Competitive Basketball (Pedagogy League) and Volleyball — demonstrating teamwork, discipline, communication, and composure under pressure.',
@@ -2103,18 +2119,26 @@ Keep claims accurate, concise, and professional.`;
           {
             name: 'education',
             score: 0,
-            keywords: ['education', 'degree', 'mca', 'bca', 'cgpa', 'gpa', 'grade', 'score', 'marks', 'percentage', 'christ', 'patna', 'university', 'college', 'academic', 'coursework', 'subjects', 'study', 'studying', 'graduate', 'postgraduate', 'qualification'],
+            keywords: ['education', 'degree', 'mca', 'bca', 'cgpa', 'gpa', 'grade', 'score', 'marks', 'percentage', 'christ', 'patna', 'university', 'college', 'academic', 'coursework', 'subjects', 'study', 'studying', 'graduate', 'postgraduate', 'qualification', 'matric', 'matriculation', 'inter', 'intermediate', '10th', '12th', '10+2', 'xii', 'school', 'radiant', 'khagaul', 'geeta devi', 'dav', 'bhandarkola', 'jharkhand'],
             respond: () => {
               const mca = education.find(e => /mca/i.test(e.degree || ''));
               const bca = education.find(e => /bca/i.test(e.degree || ''));
+              const inter = education.find(e => /intermediate|10\+2|xii/i.test(e.degree || ''));
+              const matric = education.find(e => /matric|10th/i.test(e.degree || ''));
               const mcaText = mca
                 ? `**${mca.degree}** — ${mca.school} (${mca.period}). Coursework includes ${VERIFIED_KB.mcaCoursework.join(', ')}.`
                 : `**MCA** — Christ University, Delhi NCR Campus (2026–Present). Coursework includes ${VERIFIED_KB.mcaCoursework.join(', ')}.`;
               const bcaText = bca
                 ? `**${bca.degree}** — ${bca.school} (${bca.period}), **${bca.badge || 'CGPA: 8.21'}**.`
                 : `**BCA** — ${VERIFIED_KB.bcaDetail}.`;
+              const interText = inter
+                ? `**${inter.degree}** — ${inter.school}, **${inter.badge || '82.4%'}**.`
+                : `**Intermediate (10+2)** — ${VERIFIED_KB.interDetail}.`;
+              const matricText = matric
+                ? `**${matric.degree}** — ${matric.school}, **${matric.badge || '77.8%'}**.`
+                : `**Matriculation (10th)** — ${VERIFIED_KB.matricDetail}.`;
               return {
-                text: `Here is ${p.name}'s verified academic background:\n- ${mcaText}\n- ${bcaText}`,
+                text: `Here is ${p.name}'s verified academic background:\n- ${mcaText}\n- ${bcaText}\n- ${interText}\n- ${matricText}`,
                 showContactActions: false
               };
             }
@@ -2231,6 +2255,8 @@ VERIFIED KNOWLEDGE BASE SUPPLEMENT:
 - Name & Location: Ansh Raj Krishna | Ghaziabad, UP, India | Email: krishnaanshraj@gmail.com | Phone: +91 9775948180 | GitHub: ansh-redeem-it
 - MCA: Christ University, Delhi NCR Campus (2026–Present). Coursework: ${VERIFIED_KB.mcaCoursework.join(', ')}.
 - BCA: ${VERIFIED_KB.bcaDetail}.
+- Intermediate (10+2): ${VERIFIED_KB.interDetail}.
+- Matriculation (10th): ${VERIFIED_KB.matricDetail}.
 - Experience: Graduate Apprentice, Canara Bank (${VERIFIED_KB.canaraPeriod}), ${VERIFIED_KB.canaraDetail}
 - NeevX (MCA — Primary Full-Stack Showcase): All-in-one college portal, MERN stack (React.js, Node.js, Express.js, MongoDB), RESTful JSON APIs, JWT + bcrypt auth, Recharts.
 - UBGB EWC (BCA Final Group Project): Flutter, Dart, Firebase, Android. ${VERIFIED_KB.ubgbHonestyNote}
